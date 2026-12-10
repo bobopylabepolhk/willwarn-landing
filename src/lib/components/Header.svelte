@@ -272,19 +272,20 @@
 
 		&__burger-line {
 			display: block;
-			width: 18px;
-			height: 1.5px;
+			width: 20px;
+			height: 2px;
+			border-radius: 1px;
 			background-color: $text-primary;
 			transition:
 				transform $duration-fast $ease-out,
 				opacity $duration-fast $ease-out;
 
 			&.is-open:first-child {
-				transform: translateY(3.75px) rotate(45deg);
+				transform: translateY(4px) rotate(45deg);
 			}
 
 			&.is-open:last-child {
-				transform: translateY(-3.75px) rotate(-45deg);
+				transform: translateY(-4px) rotate(-45deg);
 			}
 		}
 	}

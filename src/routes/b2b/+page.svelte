@@ -1,6 +1,6 @@
 <script lang="ts">
 	import ContactForm from '$lib/components/ContactForm.svelte';
-	import { BRAND_PARTNERS } from '$lib/config/site';
+	import PartnerBrands from '$lib/components/PartnerBrands.svelte';
 
 	const b2bBenefits = [
 		{
@@ -54,7 +54,7 @@
 </script>
 
 <svelte:head>
-	<title>Willwarm B2B | Комплектация объектов для дизайнеров и подрядчиков</title>
+	<title>Willwarm | Комплектация объектов для дизайнеров и подрядчиков</title>
 	<meta
 		name="description"
 		content="B2B-поставки кондиционеров Haier и дизайнерских радиаторов КЗТО, Zehnder, Arbonia, Rifar в Санкт-Петербурге. Спецификации, НДС, доставка партнером."
@@ -114,39 +114,18 @@
 	</div>
 </section>
 
-<section class="b2b-brands" aria-labelledby="b2b-brands-heading">
-	<div class="container">
-		<div class="b2b-brands__header">
-			<h2 id="b2b-brands-heading">Бренды для коммерческих и частных проектов</h2>
-			<p>
-				Официальное партнерство с Haier и КЗТО дополняем европейской и российской классикой для любых технических условий.
-			</p>
-		</div>
-
-		<div class="b2b-brands__rows">
-			{#each BRAND_PARTNERS as brand (brand.name)}
-				<div class="b2b-brands__row">
-					<div class="b2b-brands__name-col">
-						<img
-							src={brand.logo}
-							alt={brand.name}
-							class="b2b-brands__logo b2b-brands__logo--{brand.logoVariant}"
-						/>
-						<span class="b2b-brands__origin">{brand.origin}</span>
-					</div>
-					<p>{brand.summary}</p>
-				</div>
-			{/each}
-		</div>
-	</div>
-</section>
+<PartnerBrands
+	id="b2b-brands"
+	heading="Бренды для коммерческих и проектных объектов"
+	description="Официальный партнер Haier и КЗТО: прямые поставки для студий дизайна, застройщиков и подрядчиков, а также линейки Zehnder, Arbonia и Rifar."
+/>
 
 <ContactForm
 	id="b2b-contact"
 	segment="b2b"
 	heading="Запросить B2B расчет по объекту"
 	subheading="Опишите проект или укажите, куда вам удобнее прислать спецификацию и прайс-лист: в Telegram, MAX, по телефону или на Email."
-	requestPlaceholder="Например: комплектация апартаментов на Петроградке, нужны 8 трубчатых радиаторов Arbonia/КЗТО и мульти-сплит Haier"
+	requestPlaceholder={'Укажите тип объекта, количество позиций, нужные бренды и город отгрузки.\nНапример: апартаменты 180 кв. м на Петроградской, 8 радиаторов Arbonia/КЗТО, мульти-сплит Haier, оплата с НДС.'}
 />
 
 <style lang="scss">
@@ -293,64 +272,4 @@
 		}
 	}
 
-	.b2b-brands {
-		padding-block: clamp(4.5rem, 8vw, 7rem);
-		border-top: 1px solid $border-subtle;
-
-		&__header {
-			display: flex;
-			flex-direction: column;
-			gap: 0.875rem;
-			margin-bottom: 2.75rem;
-		}
-
-		&__rows {
-			border-top: 1px solid $border-subtle;
-		}
-
-		&__row {
-			display: grid;
-			grid-template-columns: 1fr 1.6fr;
-			gap: 2rem;
-			padding-block: 1.5rem;
-			border-bottom: 1px solid $border-subtle;
-			align-items: start;
-
-			@include tablet {
-				grid-template-columns: 1fr;
-				gap: 0.625rem;
-			}
-		}
-
-		&__name-col {
-			display: flex;
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 0.625rem;
-		}
-
-		&__logo {
-			display: block;
-			width: auto;
-			object-fit: contain;
-			object-position: left center;
-
-			&--wide {
-				height: 26px;
-			}
-
-			&--tall {
-				height: 32px;
-			}
-
-			&--badge {
-				height: 30px;
-			}
-		}
-
-		&__origin {
-			font-size: $text-sm;
-			color: $text-muted;
-		}
-	}
 </style>

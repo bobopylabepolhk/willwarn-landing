@@ -21,7 +21,7 @@
 		segment = 'general',
 		heading = 'Обсудить подбор и поставку',
 		subheading = 'Укажите задачу и удобный канал связи. Отдел продаж в Санкт-Петербурге подготовит расчет и свяжется с вами без навязчивых звонков.',
-		requestPlaceholder = 'Например: нужны трубчатые радиаторы КЗТО в спальню и кухню, либо сплит-система Haier на 35 кв. м',
+		requestPlaceholder = 'Укажите тип помещения и площадь, нужное оборудование (радиаторы или кондиционер), желаемые бренды и сроки.\nНапример: квартира 68 кв. м, центральное отопление, 3 радиатора КЗТО и сплит-система Haier в спальню.',
 		prefillRequest = ''
 	}: Props = $props();
 
@@ -191,7 +191,7 @@
 							<textarea
 								id={`${id}-request`}
 								name="request"
-								rows="4"
+								rows="5"
 								placeholder={requestPlaceholder}
 								class="form-field__textarea"
 								class:has-error={Boolean(errors.request)}
@@ -246,7 +246,7 @@
 							<label class="consent-check">
 								<input type="checkbox" name="consent" bind:checked={consent} />
 								<span class="consent-check__text">
-									Согласен на обработку персональных данных в соответствии с 152-ФЗ
+									Согласен на обработку персональных данных
 								</span>
 							</label>
 							<button
@@ -402,7 +402,7 @@
 
 		&__textarea {
 			resize: vertical;
-			min-height: 112px;
+			min-height: 128px;
 		}
 
 		&__hint {
@@ -492,7 +492,7 @@
 			appearance: none;
 			width: 1.125rem;
 			height: 1.125rem;
-			margin-top: 0.125rem;
+			margin: 0.125rem 0 0 0;
 			flex-shrink: 0;
 			border-radius: 4px;
 			border: 1px solid $border-strong;
@@ -530,7 +530,7 @@
 
 	.consent-policy-toggle {
 		align-self: flex-start;
-		margin-left: 1.875rem;
+		margin-left: 0;
 		background: none;
 		border: none;
 		padding: 0;
@@ -547,7 +547,7 @@
 	}
 
 	.consent-policy-text {
-		margin-left: 1.875rem;
+		margin-left: 0;
 		font-size: $text-sm;
 		color: $text-muted;
 	}

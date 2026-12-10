@@ -1,14 +1,15 @@
 <script lang="ts">
 	import ContactForm from '$lib/components/ContactForm.svelte';
+	import PartnerBrands from '$lib/components/PartnerBrands.svelte';
 	import ProductReelStage from '$lib/components/ProductReelStage.svelte';
-	import { BRAND_PARTNERS, SITE_CONFIG } from '$lib/config/site';
+	import { SITE_CONFIG } from '$lib/config/site';
 </script>
 
 <svelte:head>
 	<title>Willwarm | Климатическое и отопительное оборудование в Санкт-Петербурге</title>
 	<meta
 		name="description"
-		content="Официальный партнер Haier и КЗТО в Санкт-Петербурге. Поставки кондиционеров и дизайнерских радиаторов Zehnder, Arbonia, Rifar для B2B и частных клиентов."
+		content="Официальный партнер Haier и КЗТО в Санкт-Петербурге. Поставки кондиционеров и дизайнерских радиаторов Zehnder, Arbonia, Rifar для бизнеса и частных клиентов."
 	/>
 </svelte:head>
 
@@ -29,34 +30,11 @@
 	</div>
 </section>
 
-<section class="brands-section" aria-labelledby="brands-heading">
-	<div class="container">
-		<div class="brands-section__header">
-			<h2 id="brands-heading">Официальный партнер Haier и КЗТО</h2>
-			<p>
-				Работаем напрямую с ведущими производителями климата и стальных трубчатых радиаторов, сохраняя заводские гарантии и точные сроки отгрузки.
-			</p>
-		</div>
-
-		<ul class="brands-list">
-			{#each BRAND_PARTNERS as brand (brand.name)}
-				<li class="brands-list__item">
-					<div class="brands-list__brand">
-						<img
-							src={brand.logo}
-							alt={brand.name}
-							class="brands-list__logo brands-list__logo--{brand.logoVariant}"
-						/>
-						<span class="brands-list__origin" class:is-partner={brand.isOfficialPartner}>
-							{brand.origin} · {brand.category}
-						</span>
-					</div>
-					<p class="brands-list__summary">{brand.summary}</p>
-				</li>
-			{/each}
-		</ul>
-	</div>
-</section>
+<PartnerBrands
+	id="brands"
+	heading="Официальный партнер Haier и КЗТО"
+	description="Работаем напрямую с ведущими производителями климата и стальных трубчатых радиаторов, сохраняя заводские гарантии и точные сроки отгрузки."
+/>
 
 <ProductReelStage />
 
@@ -79,11 +57,11 @@
 					<div class="segment-portal__scrim" aria-hidden="true"></div>
 				</div>
 				<div class="segment-portal__body">
-					<h3>Для бизнеса и дизайнеров (B2B)</h3>
+					<h3>Для бизнеса и дизайнеров</h3>
 					<p>
 						Оптовые цены, работа с НДС по безналичному расчету, подбор по спецификации и отгрузка на объект через транспортного партнера.
 					</p>
-					<span class="segment-portal__action">Перейти в раздел B2B →</span>
+					<span class="segment-portal__action">Перейти в раздел →</span>
 				</div>
 			</a>
 
@@ -96,11 +74,11 @@
 					<div class="segment-portal__scrim" aria-hidden="true"></div>
 				</div>
 				<div class="segment-portal__body">
-					<h3>Для квартиры и дома (B2C)</h3>
+					<h3>Для квартиры и дома</h3>
 					<p>
 						Честный расчет мощности и рабочего давления, официальная гарантия производителя и бережная доставка до подъезда или терминала.
 					</p>
-					<span class="segment-portal__action">Перейти в раздел B2C →</span>
+					<span class="segment-portal__action">Перейти в раздел →</span>
 				</div>
 			</a>
 		</div>
@@ -194,85 +172,6 @@
 
 		&__cta {
 			margin-top: 0.5rem;
-		}
-	}
-
-	.brands-section {
-		padding-block: clamp(4.5rem, 8vw, 7rem);
-		border-top: 1px solid $border-subtle;
-
-		&__header {
-			display: flex;
-			align-items: flex-end;
-			justify-content: space-between;
-			gap: 2rem;
-			margin-bottom: 3rem;
-
-			@include tablet {
-				flex-direction: column;
-				align-items: flex-start;
-			}
-
-			p {
-				max-width: 48ch;
-			}
-		}
-	}
-
-	.brands-list {
-		border-top: 1px solid $border-subtle;
-
-		&__item {
-			display: grid;
-			grid-template-columns: 1fr 1.35fr;
-			gap: 2rem;
-			padding-block: 1.75rem;
-			border-bottom: 1px solid $border-subtle;
-			align-items: start;
-
-			@include tablet {
-				grid-template-columns: 1fr;
-				gap: 0.75rem;
-			}
-		}
-
-		&__brand {
-			display: flex;
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 0.75rem;
-		}
-
-		&__logo {
-			display: block;
-			width: auto;
-			object-fit: contain;
-			object-position: left center;
-
-			&--wide {
-				height: 30px;
-			}
-
-			&--tall {
-				height: 36px;
-			}
-
-			&--badge {
-				height: 34px;
-			}
-		}
-
-		&__origin {
-			font-size: $text-sm;
-			color: $text-muted;
-
-			&.is-partner {
-				color: $accent-ember-hover;
-			}
-		}
-
-		&__summary {
-			color: $text-secondary;
 		}
 	}
 

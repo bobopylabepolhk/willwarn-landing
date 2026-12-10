@@ -22,8 +22,8 @@
 				<h3 class="site-footer__title">Разделы</h3>
 				<ul class="site-footer__list">
 					<li><a href="/">Главная</a></li>
-					<li><a href="/b2b">Для бизнеса (B2B)</a></li>
-					<li><a href="/b2c">Для дома (B2C)</a></li>
+					<li><a href="/b2b">Для бизнеса</a></li>
+					<li><a href="/b2c">Для дома</a></li>
 					<li><a href="/#contact">Оставить заявку</a></li>
 				</ul>
 			</div>
@@ -51,7 +51,7 @@
 							rel="noopener noreferrer"
 						>
 							<SocialIcon name="telegram" size={16} />
-							<span>Telegram: {SITE_CONFIG.telegramHandle}</span>
+							<span>{SITE_CONFIG.telegramHandle}</span>
 						</a>
 					</li>
 					<li>
@@ -62,7 +62,7 @@
 							rel="noopener noreferrer"
 						>
 							<SocialIcon name="max" size={16} />
-							<span>MAX: {SITE_CONFIG.maxHandle}</span>
+							<span>{SITE_CONFIG.maxHandle}</span>
 						</a>
 					</li>
 				</ul>

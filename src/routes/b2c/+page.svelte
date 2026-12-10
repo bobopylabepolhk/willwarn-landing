@@ -1,5 +1,6 @@
 <script lang="ts">
 	import ContactForm from '$lib/components/ContactForm.svelte';
+	import PartnerBrands from '$lib/components/PartnerBrands.svelte';
 
 	type ScenarioKey = 'apartment' | 'house' | 'design';
 
@@ -59,7 +60,7 @@
 </script>
 
 <svelte:head>
-	<title>Willwarm B2C | Радиаторы и кондиционеры для квартиры и дома в СПб</title>
+	<title>Willwarm | Радиаторы и кондиционеры для квартиры и дома в СПб</title>
 	<meta
 		name="description"
 		content="Подбор и поставка кондиционеров Haier и радиаторов КЗТО, Zehnder, Arbonia, Rifar для частных клиентов в Санкт-Петербурге. Заводская гарантия и доставка партнером."
@@ -147,13 +148,19 @@
 	</div>
 </section>
 
+<PartnerBrands
+	id="b2c-brands"
+	heading="Оригинальные бренды для вашей квартиры и дома"
+	description="Официальный партнер Haier и КЗТО в Санкт-Петербурге. Подбираем модели с заводской гарантией под центральное и автономное отопление."
+/>
+
 <ContactForm
 	id="b2c-contact"
 	segment="b2c"
 	prefillRequest={formPrefill}
 	heading="Подобрать оборудование для дома"
 	subheading="Напишите площадь комнат или приложите суть задачи. Ответим в Telegram, MAX, по телефону или на Email."
-	requestPlaceholder="Например: квартира 64 кв. м в Приморском районе, интересуют 3 радиатора КЗТО и тихий кондиционер Haier в спальню"
+	requestPlaceholder={'Укажите тип жилья (квартира или дом), площадь комнат, тип отопления и нужные бренды.\nНапример: квартира 64 кв. м в Приморском районе, центральное отопление, 3 радиатора КЗТО и сплит-система Haier в спальню.'}
 />
 
 <style lang="scss">
