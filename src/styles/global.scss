@@ -1,0 +1,197 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+:root {
+	color-scheme: dark;
+	--bg-obsidian: #{$bg-obsidian};
+	--bg-monolith: #{$bg-monolith};
+	--bg-control: #{$bg-control};
+	--bg-hover: #{$bg-hover};
+	--border-subtle: #{$border-subtle};
+	--border-strong: #{$border-strong};
+	--text-primary: #{$text-primary};
+	--text-secondary: #{$text-secondary};
+	--text-muted: #{$text-muted};
+	--accent-ember: #{$accent-ember};
+	--accent-ember-hover: #{$accent-ember-hover};
+	--accent-ember-tint: #{$accent-ember-tint};
+	--accent-ember-border: #{$accent-ember-border};
+	--font-display: #{$font-display};
+	--font-body: #{$font-body};
+	--text-heading: #{$text-heading};
+	--text-body: #{$text-body};
+	--text-sm: #{$text-sm};
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	background-color: $bg-obsidian;
+	color: $text-primary;
+	font-family: $font-body;
+	font-size: 16px;
+	line-height: 1.55;
+	scroll-behavior: smooth;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	overflow-x: clip;
+
+	@include reduced-motion {
+		scroll-behavior: auto;
+	}
+}
+
+body {
+	margin: 0;
+	min-height: 100dvh;
+	background-color: $bg-obsidian;
+	color: $text-primary;
+	font-size: $text-body;
+	font-variant-numeric: tabular-nums;
+	overflow-x: clip;
+}
+
+::selection {
+	background-color: $accent-ember;
+	color: #ffffff;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dt,
+dd,
+figure,
+blockquote {
+	margin: 0;
+}
+
+h1,
+h2,
+h3 {
+	font-family: $font-display;
+	color: $text-primary;
+	font-weight: 700;
+}
+
+h2 {
+	font-size: $text-heading;
+	line-height: 1.12;
+	letter-spacing: -0.028em;
+}
+
+h3 {
+	font-size: $text-body;
+	line-height: 1.35;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+p,
+li,
+dd {
+	font-size: $text-body;
+	line-height: 1.58;
+	color: $text-secondary;
+	max-width: 65ch;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+	font-family: inherit;
+	font-size: inherit;
+	color: inherit;
+}
+
+img,
+svg,
+video {
+	display: block;
+	max-width: 100%;
+}
+
+ul,
+ol {
+	padding: 0;
+	list-style: none;
+}
+
+:focus-visible {
+	@include focus-ring;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.container {
+	@include container;
+}
+
+.btn-primary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.625rem;
+	padding: 0.9375rem 1.75rem;
+	background-color: $accent-ember;
+	color: #ffffff;
+	font-family: $font-display;
+	font-size: $text-body;
+	font-weight: 600;
+	line-height: 1.2;
+	border: 1px solid $accent-ember;
+	border-radius: $radius-md;
+	cursor: pointer;
+	transition:
+		background-color $duration-fast $ease-out,
+		border-color $duration-fast $ease-out,
+		transform $duration-fast $ease-out;
+
+	&:hover:not(:disabled) {
+		background-color: $accent-ember-hover;
+		border-color: $accent-ember-hover;
+		transform: translateY(-1px);
+	}
+
+	&:active:not(:disabled) {
+		transform: translateY(0);
+	}
+
+	&:disabled {
+		opacity: 0.6;
+		cursor: not-allowed;
+	}
+
+	@include reduced-motion {
+		transition:
+			background-color $duration-fast $ease-out,
+			border-color $duration-fast $ease-out;
+		&:hover:not(:disabled) {
+			transform: none;
+		}
+	}
+}

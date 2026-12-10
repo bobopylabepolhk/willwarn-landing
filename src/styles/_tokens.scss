@@ -1,0 +1,43 @@
+// Design tokens derived from ctx/image 1.png (obsidian + ember orange)
+
+$bg-obsidian: #0a0a0a;
+$bg-monolith: #121212;
+$bg-control: #171717;
+$bg-hover: #1e1e1e;
+
+$border-subtle: rgba(255, 255, 255, 0.09);
+$border-strong: rgba(255, 255, 255, 0.16);
+
+$text-primary: #f5f5f5;
+$text-secondary: #a3a3a3;
+$text-muted: #858585;
+
+$accent-ember: #ea580c;
+$accent-ember-hover: #f97316;
+$accent-ember-tint: rgba(234, 88, 12, 0.14);
+$accent-ember-border: rgba(234, 88, 12, 0.55);
+
+$status-error: #f87171;
+$status-error-tint: rgba(248, 113, 113, 0.12);
+$status-success: #4ade80;
+$status-success-tint: rgba(74, 222, 128, 0.12);
+
+$font-display: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+$font-body: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+// Strict 3-size body scale below hero h1 and navbar wordmark
+$text-heading: clamp(1.75rem, 3vw, 2.5rem);
+$text-body: 1.0625rem;
+$text-sm: 0.875rem;
+
+$container-max: 1320px;
+$gutter-desktop: clamp(1.5rem, 4vw, 3.5rem);
+$gutter-mobile: 1.25rem;
+
+$radius-sm: 6px;
+$radius-md: 10px;
+$radius-lg: 14px;
+
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+$duration-fast: 180ms;
+$duration-base: 220ms;

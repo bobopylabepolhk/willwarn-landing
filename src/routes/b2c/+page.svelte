@@ -1,0 +1,359 @@
+<script lang="ts">
+	import ContactForm from '$lib/components/ContactForm.svelte';
+
+	type ScenarioKey = 'apartment' | 'house' | 'design';
+
+	interface ScenarioInfo {
+		id: ScenarioKey;
+		label: string;
+		title: string;
+		recommendation: string;
+		brands: string;
+		prefill: string;
+	}
+
+	const scenarios: ScenarioInfo[] = [
+		{
+			id: 'apartment',
+			label: 'Городская квартира',
+			title: 'Стойкость к давлению городских сетей и тишина в спальне',
+			recommendation:
+				'Для старого фонда и новостроек с центральным отоплением подбираем приборы с запасом по рабочему давлению, а для охлаждения тихие инверторные сплит-системы.',
+			brands: 'КЗТО (Гармония), Rifar (Base / Monolith / Tubog), Haier',
+			prefill: 'Нужен подбор радиаторов и кондиционера для городской квартиры в Санкт-Петербурге (центральное отопление).'
+		},
+		{
+			id: 'house',
+			label: 'Загородный дом',
+			title: 'Автономное отопление и высокий тепловой комфорт при панорамных окнах',
+			recommendation:
+				'В частных домах с собственным котлом доступны любые европейские и отечественные трубчатые решения, внутрипольные конвекторы под витражи и мульти-сплит системы на несколько комнат.',
+			brands: 'Zehnder, Arbonia, КЗТО, Haier (мульти-сплит)',
+			prefill: 'Подбираю оборудование для загородного дома (автономное отопление и кондиционирование по комнатам).'
+		},
+		{
+			id: 'design',
+			label: 'Дизайнерский ремонт',
+			title: 'Точная геометрия, нестандартная высота и окраска в цвет стен',
+			recommendation:
+				'Подберем вертикальные и низкие трубчатые радиаторы под ниши, простенки и палитру RAL, а также сплит-системы с лаконичным матовым корпусом.',
+			brands: 'Zehnder Charleston, Arbonia, КЗТО, Haier',
+			prefill: 'Делаем дизайнерский ремонт: нужны высокие трубчатые радиаторы в цвете RAL и лаконичный кондиционер.'
+		}
+	];
+
+	let activeScenario = $state<ScenarioKey>('apartment');
+	let formPrefill = $state('');
+
+	const currentScenario = $derived(
+		scenarios.find((s) => s.id === activeScenario) ?? scenarios[0]
+	);
+
+	function applyScenarioToForm() {
+		formPrefill = currentScenario.prefill;
+		const el = document.getElementById('b2c-contact');
+		if (el) {
+			el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		}
+	}
+</script>
+
+<svelte:head>
+	<title>Willwarm B2C | Радиаторы и кондиционеры для квартиры и дома в СПб</title>
+	<meta
+		name="description"
+		content="Подбор и поставка кондиционеров Haier и радиаторов КЗТО, Zehnder, Arbonia, Rifar для частных клиентов в Санкт-Петербурге. Заводская гарантия и доставка партнером."
+	/>
+</svelte:head>
+
+<section class="page-hero" aria-labelledby="b2c-hero-title">
+	<div class="page-hero__backdrop" aria-hidden="true">
+		<img src="/images/b2c-residential-comfort.jpg" alt="" fetchpriority="high" />
+		<div class="page-hero__scrim"></div>
+	</div>
+
+	<div class="container page-hero__content">
+		<h1 id="b2c-hero-title" class="page-hero__title">
+			Тепло и тишина в вашей квартире или доме
+		</h1>
+		<p class="page-hero__lead">
+			Помогаем выбрать точное оборудование под ваши окна, площадь и давление в трубах, с заводской гарантией и доставкой по Санкт-Петербургу.
+		</p>
+		<a class="btn-primary" href="#b2c-contact">Подобрать под жилье</a>
+	</div>
+</section>
+
+<section class="scenario-section" aria-labelledby="scenario-heading">
+	<div class="container">
+		<div class="scenario-section__header">
+			<h2 id="scenario-heading">Выберите тип вашего жилья</h2>
+			<div class="scenario-tabs" role="tablist" aria-label="Тип жилья">
+				{#each scenarios as item (item.id)}
+					<button
+						type="button"
+						role="tab"
+						aria-selected={activeScenario === item.id}
+						class="scenario-tabs__btn"
+						class:is-active={activeScenario === item.id}
+						onclick={() => (activeScenario = item.id)}
+					>
+						{item.label}
+					</button>
+				{/each}
+			</div>
+		</div>
+
+		<div class="scenario-panel" role="tabpanel">
+			<div class="scenario-panel__main">
+				<h3>{currentScenario.title}</h3>
+				<p>{currentScenario.recommendation}</p>
+				<button type="button" class="btn-primary scenario-panel__cta" onclick={applyScenarioToForm}>
+					Запросить расчет для этого варианта
+				</button>
+			</div>
+
+			<div class="scenario-panel__aside">
+				<span class="scenario-panel__label">Рекомендуемые линейки</span>
+				<span class="scenario-panel__brands">{currentScenario.brands}</span>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="b2c-guarantees" aria-labelledby="b2c-guarantees-heading">
+	<div class="container">
+		<h2 id="b2c-guarantees-heading">Честная поставка без навязанных услуг</h2>
+
+		<div class="guarantees-grid">
+			<div class="guarantees-grid__item">
+				<h3>Подбор по техническим параметрам</h3>
+				<p>
+					Учитываем этаж, систему отопления (центральная или автономная), сторону света и тип подключения, чтобы прибор служил без протечек и шума.
+				</p>
+			</div>
+			<div class="guarantees-grid__item">
+				<h3>Оригинальное оборудование и гарантия</h3>
+				<p>
+					Поставляем технику напрямую от официальных дистрибьюторов с заполненными гарантийными талонами и паспортами изделий.
+				</p>
+			</div>
+			<div class="guarantees-grid__item">
+				<h3>Аккуратная доставка партнером</h3>
+				<p>
+					Транспортный партнер привозит радиаторы и сплит-системы в заводской упаковке в удобное для вас время по Санкт-Петербургу и области.
+				</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<ContactForm
+	id="b2c-contact"
+	segment="b2c"
+	prefillRequest={formPrefill}
+	heading="Подобрать оборудование для дома"
+	subheading="Напишите площадь комнат или приложите суть задачи. Ответим в Telegram, MAX, по телефону или на Email."
+	requestPlaceholder="Например: квартира 64 кв. м в Приморском районе, интересуют 3 радиатора КЗТО и тихий кондиционер Haier в спальню"
+/>
+
+<style lang="scss">
+	@use 'tokens' as *;
+	@use 'mixins' as *;
+
+	.page-hero {
+		position: relative;
+		min-height: 82dvh;
+		display: flex;
+		align-items: flex-end;
+		padding-top: 7rem;
+		padding-bottom: clamp(3.5rem, 7vh, 5.5rem);
+		overflow: hidden;
+
+		&__backdrop {
+			position: absolute;
+			inset: 0;
+			z-index: 0;
+
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				object-position: center;
+			}
+		}
+
+		&__scrim {
+			position: absolute;
+			inset: 0;
+			background:
+				linear-gradient(90deg, rgba(10, 10, 10, 0.94) 0%, rgba(10, 10, 10, 0.7) 50%, rgba(10, 10, 10, 0.2) 100%),
+				linear-gradient(180deg, rgba(10, 10, 10, 0.56) 0%, rgba(10, 10, 10, 0.12) 40%, rgba(10, 10, 10, 0.9) 100%);
+		}
+
+		&__content {
+			position: relative;
+			z-index: 1;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 1.375rem;
+		}
+
+		&__title {
+			font-size: clamp(2.35rem, 5.4vw, 4.75rem);
+			line-height: 1;
+			letter-spacing: -0.035em;
+			max-width: 15ch;
+		}
+
+		&__lead {
+			max-width: 48ch;
+		}
+	}
+
+	.scenario-section {
+		padding-block: clamp(4.5rem, 8vw, 7rem);
+		border-top: 1px solid $border-subtle;
+
+		&__header {
+			display: flex;
+			align-items: flex-end;
+			justify-content: space-between;
+			gap: 2rem;
+			margin-bottom: 2.5rem;
+
+			@include tablet {
+				flex-direction: column;
+				align-items: flex-start;
+			}
+		}
+	}
+
+	.scenario-tabs {
+		display: inline-flex;
+		flex-wrap: wrap;
+		background-color: $bg-monolith;
+		border: 1px solid $border-subtle;
+		border-radius: $radius-md;
+		padding: 0.25rem;
+		gap: 0.25rem;
+
+		@include mobile {
+			width: 100%;
+			flex-direction: column;
+		}
+
+		&__btn {
+			padding: 0.6875rem 1.25rem;
+			border: 1px solid transparent;
+			border-radius: $radius-sm;
+			background-color: transparent;
+			color: $text-secondary;
+			font-family: $font-display;
+			font-size: $text-sm;
+			font-weight: 600;
+			cursor: pointer;
+			transition:
+				background-color $duration-fast $ease-out,
+				border-color $duration-fast $ease-out,
+				color $duration-fast $ease-out;
+
+			&:hover:not(.is-active) {
+				background-color: $bg-control;
+				color: $text-primary;
+			}
+
+			&.is-active {
+				background-color: $accent-ember-tint;
+				border-color: $accent-ember-border;
+				color: $text-primary;
+			}
+		}
+	}
+
+	.scenario-panel {
+		display: grid;
+		grid-template-columns: 1.5fr 1fr;
+		gap: 2.5rem;
+		padding: clamp(1.75rem, 3.5vw, 3rem);
+		background-color: $bg-monolith;
+		border: 1px solid $border-subtle;
+		border-radius: $radius-lg;
+
+		@include tablet {
+			grid-template-columns: 1fr;
+		}
+
+		&__main {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 1rem;
+
+			h3 {
+				font-size: $text-heading;
+				line-height: 1.15;
+				letter-spacing: -0.02em;
+			}
+		}
+
+		&__cta {
+			margin-top: 0.5rem;
+		}
+
+		&__aside {
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			gap: 0.5rem;
+			padding-left: 2.25rem;
+			border-left: 1px solid $border-subtle;
+
+			@include tablet {
+				padding-left: 0;
+				padding-top: 1.5rem;
+				border-left: none;
+				border-top: 1px solid $border-subtle;
+			}
+		}
+
+		&__label {
+			font-size: $text-sm;
+			color: $text-muted;
+		}
+
+		&__brands {
+			font-family: $font-display;
+			font-size: $text-body;
+			font-weight: 600;
+			color: $text-primary;
+		}
+	}
+
+	.b2c-guarantees {
+		padding-block: clamp(4.5rem, 8vw, 7rem);
+		border-top: 1px solid $border-subtle;
+
+		h2 {
+			margin-bottom: 3rem;
+		}
+	}
+
+	.guarantees-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 2rem;
+		padding-top: 2rem;
+		border-top: 1px solid $border-subtle;
+
+		@include tablet {
+			grid-template-columns: 1fr;
+		}
+
+		&__item {
+			display: flex;
+			flex-direction: column;
+			gap: 0.625rem;
+		}
+	}
+</style>

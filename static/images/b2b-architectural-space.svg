@@ -1,0 +1,108 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="b2bBg" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09090A"/>
+      <stop offset="48%" stop-color="#0D0D0F"/>
+      <stop offset="100%" stop-color="#141417"/>
+    </linearGradient>
+    <linearGradient id="duskWindow" x1="1120" y1="70" x2="1120" y2="730" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#17202A"/>
+      <stop offset="60%" stop-color="#1D222B"/>
+      <stop offset="100%" stop-color="#2B1B14"/>
+    </linearGradient>
+    <radialGradient id="b2bEmberWall" cx="76%" cy="54%" r="36%">
+      <stop offset="0%" stop-color="#EA580C" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#EA580C" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#EA580C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="radTube" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#141416"/>
+      <stop offset="45%" stop-color="#34373D"/>
+      <stop offset="75%" stop-color="#1A1B1E"/>
+      <stop offset="100%" stop-color="#0D0E10"/>
+    </linearGradient>
+    <linearGradient id="floorPlane" x1="800" y1="720" x2="800" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111113"/>
+      <stop offset="100%" stop-color="#080809"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Architectural dark obsidian concrete loft -->
+  <rect width="1600" height="900" fill="url(#b2bBg)"/>
+
+  <!-- Subtle architectural concrete panel joints -->
+  <g stroke="rgba(255,255,255,0.035)" stroke-width="1">
+    <line x1="360" y1="0" x2="360" y2="720"/>
+    <line x1="720" y1="0" x2="720" y2="720"/>
+    <line x1="0" y1="360" x2="720" y2="360"/>
+  </g>
+
+  <!-- Warm architectural backlight glow behind radiator column on right -->
+  <rect x="640" y="0" width="960" height="900" fill="url(#b2bEmberWall)"/>
+
+  <!-- Tall industrial steel-mullion window bay on the right -->
+  <rect x="940" y="76" width="540" height="644" fill="url(#duskWindow)"/>
+  <!-- Steel window mullions -->
+  <g stroke="#0A0A0C" stroke-width="12">
+    <rect x="940" y="76" width="540" height="644" fill="none"/>
+    <line x1="1120" y1="76" x2="1120" y2="720"/>
+    <line x1="1300" y1="76" x2="1300" y2="720"/>
+    <line x1="940" y1="290" x2="1480" y2="290"/>
+    <line x1="940" y1="504" x2="1480" y2="504"/>
+  </g>
+  <!-- Subtle twilight edge highlights on mullions -->
+  <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+    <line x1="946" y1="82" x2="946" y2="714"/>
+    <line x1="1126" y1="82" x2="1126" y2="714"/>
+    <line x1="1306" y1="82" x2="1306" y2="714"/>
+  </g>
+
+  <!-- Concrete floor & architectural shadow -->
+  <rect x="0" y="720" width="1600" height="180" fill="url(#floorPlane)"/>
+  <line x1="0" y1="720" x2="1600" y2="720" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+
+  <!-- Floor recessed convector grille along glass perimeter -->
+  <g transform="translate(946, 738)">
+    <rect x="0" y="0" width="528" height="22" rx="2" fill="#0B0B0D" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+    <g stroke="#2B2D33" stroke-width="2">
+      <line x1="14" y1="4" x2="514" y2="4"/>
+      <line x1="14" y1="9" x2="514" y2="9"/>
+      <line x1="14" y1="14" x2="514" y2="14"/>
+      <line x1="14" y1="18" x2="514" y2="18"/>
+    </g>
+  </g>
+
+  <!-- Vertical sculptural tubular radiator on dark architectural pier (x=760..896) -->
+  <!-- Warm recessed LED edge glow behind radiator -->
+  <rect x="752" y="138" width="152" height="504" rx="12" fill="#EA580C" opacity="0.16"/>
+  <!-- Top & bottom manifold collectors -->
+  <rect x="758" y="144" width="140" height="16" rx="7" fill="#23252A" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <rect x="758" y="620" width="140" height="16" rx="7" fill="#1D1F24" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+  <!-- 10 crisp vertical steel radiator tubes -->
+  <g>
+    <rect x="764" y="152" width="10" height="476" rx="4" fill="url(#radTube)"/>
+    <rect x="778" y="152" width="10" height="476" rx="4" fill="url(#radTube)"/>
+    <rect x="792" y="152" width="10" height="476" rx="4" fill="url(#radTube)"/>
+    <rect x="806" y="152" width="10" height="476" rx="4" fill="url(#radTube)"/>
+    <rect x="820" y="152" width="10" height="476" rx="4" fill="url(#radTube)"/>
+    <rect x="834" y="152" width="10" height="476" rx="4" fill="url(#radTube)"/>
+    <rect x="848" y="152" width="10" height="476" rx="4" fill="url(#radTube)"/>
+    <rect x="862" y="152" width="10" height="476" rx="4" fill="url(#radTube)"/>
+    <rect x="876" y="152" width="10" height="476" rx="4" fill="url(#radTube)"/>
+    <rect x="890" y="152" width="10" height="476" rx="4" fill="url(#radTube)"/>
+  </g>
+  <!-- Subtle warm rim highlight on left & right outer tubes -->
+  <line x1="764" y1="158" x2="764" y2="622" stroke="#F97316" stroke-opacity="0.45" stroke-width="1.2"/>
+  <line x1="900" y1="158" x2="900" y2="622" stroke="#F97316" stroke-opacity="0.35" stroke-width="1.2"/>
+
+  <!-- Subtle architectural blueprint dimension lines (hairline CAD accent, ultra low opacity) -->
+  <g stroke="rgba(255,255,255,0.12)" stroke-width="1">
+    <line x1="734" y1="144" x2="734" y2="636"/>
+    <line x1="728" y1="144" x2="740" y2="144"/>
+    <line x1="728" y1="636" x2="740" y2="636"/>
+    <line x1="758" y1="118" x2="898" y2="118"/>
+    <line x1="758" y1="112" x2="758" y2="124"/>
+    <line x1="898" y1="112" x2="898" y2="124"/>
+  </g>
+</svg>

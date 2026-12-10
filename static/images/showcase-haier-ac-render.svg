@@ -1,0 +1,101 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="studioBg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#1A1A1D"/>
+      <stop offset="55%" stop-color="#0E0E10"/>
+      <stop offset="100%" stop-color="#080809"/>
+    </radialGradient>
+    <radialGradient id="floorGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.85"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="emberRim" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#EA580C" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#EA580C" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#EA580C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bodyTop" x1="330" y1="240" x2="1270" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2E3035"/>
+      <stop offset="48%" stop-color="#3F4248"/>
+      <stop offset="100%" stop-color="#23252A"/>
+    </linearGradient>
+    <linearGradient id="frontPanel" x1="800" y1="278" x2="800" y2="518" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#24262A"/>
+      <stop offset="14%" stop-color="#191B1E"/>
+      <stop offset="86%" stop-color="#141518"/>
+      <stop offset="100%" stop-color="#0F1012"/>
+    </linearGradient>
+    <linearGradient id="bottomRecess" x1="800" y1="510" x2="800" y2="572" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090A0C"/>
+      <stop offset="100%" stop-color="#15171B"/>
+    </linearGradient>
+    <linearGradient id="silverHighlight" x1="310" y1="278" x2="1290" y2="278" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="28%" stop-color="#E5E7EB" stop-opacity="0.55"/>
+      <stop offset="72%" stop-color="#E5E7EB" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="sideBevel" x1="1264" y1="260" x2="1322" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E2024"/>
+      <stop offset="100%" stop-color="#0D0E10"/>
+    </linearGradient>
+    <linearGradient id="airflowArc" x1="800" y1="548" x2="800" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9CA3AF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#9CA3AF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Studio Cyclorama -->
+  <rect width="1600" height="900" fill="url(#studioBg)"/>
+  <ellipse cx="800" cy="430" rx="600" ry="240" fill="url(#emberRim)"/>
+  <line x1="0" y1="710" x2="1600" y2="710" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+
+  <!-- Floating floor shadow -->
+  <ellipse cx="805" cy="726" rx="460" ry="34" fill="url(#floorGlow)"/>
+
+  <!-- Subtle airflow arcs beneath louver -->
+  <path d="M430 554 C560 635, 1040 635, 1170 554" stroke="url(#airflowArc)" stroke-width="1.5" fill="none"/>
+  <path d="M480 572 C610 675, 990 675, 1120 572" stroke="url(#airflowArc)" stroke-width="1.2" fill="none" opacity="0.65"/>
+  <path d="M535 592 C660 710, 940 710, 1065 592" stroke="url(#airflowArc)" stroke-width="1" fill="none" opacity="0.4"/>
+
+  <!-- AC Unit 3D Perspective Silhouette -->
+  <!-- Top angled intake surface -->
+  <path d="M336 248 L1264 248 L1292 278 L308 278 Z" fill="url(#bodyTop)"/>
+  <!-- Intake louver lines on top surface -->
+  <g stroke="rgba(10,10,12,0.55)" stroke-width="2">
+    <line x1="364" y1="255" x2="1236" y2="255"/>
+    <line x1="354" y1="262" x2="1246" y2="262"/>
+    <line x1="344" y1="269" x2="1256" y2="269"/>
+  </g>
+
+  <!-- Right side depth bevel -->
+  <path d="M1292 278 L1314 294 L1314 522 L1278 552 L1264 516 L1292 278 Z" fill="url(#sideBevel)"/>
+  <!-- Left side depth bevel -->
+  <path d="M308 278 L286 294 L286 522 L322 552 L336 516 L308 278 Z" fill="#101114"/>
+
+  <!-- Bottom air outlet cavity -->
+  <path d="M322 512 L1278 512 L1264 560 L336 560 Z" fill="url(#bottomRecess)"/>
+
+  <!-- Precision motorized louver blade -->
+  <path d="M348 534 L1252 534 L1242 548 L358 548 Z" fill="#22252A"/>
+  <line x1="348" y1="534" x2="1252" y2="534" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+  <line x1="368" y1="523" x2="1232" y2="523" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+
+  <!-- Monolithic front fascia -->
+  <rect x="308" y="278" width="984" height="238" rx="14" fill="url(#frontPanel)"/>
+  <!-- Subtle horizontal architectural split seam -->
+  <line x1="308" y1="454" x2="1292" y2="454" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <line x1="308" y1="455.5" x2="1292" y2="455.5" stroke="rgba(0,0,0,0.65)" stroke-width="1.5"/>
+
+  <!-- Crisp cool-silver top rim highlight -->
+  <path d="M322 278 H1278" stroke="url(#silverHighlight)" stroke-width="2"/>
+  <rect x="308" y="278" width="984" height="238" rx="14" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+
+  <!-- Minimalist recessed LED temperature indicator (subtle ember + crisp white) -->
+  <g transform="translate(1168, 396)">
+    <rect x="0" y="0" width="76" height="34" rx="6" fill="rgba(10,10,12,0.55)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    <circle cx="16" cy="17" r="2.5" fill="#EA580C"/>
+    <text x="27" y="23" fill="#E5E5E5" font-family="Manrope, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="0.02em">21°</text>
+  </g>
+</svg>
