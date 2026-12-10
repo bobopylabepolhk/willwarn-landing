@@ -135,7 +135,7 @@
 				<dl class="contact-section__notes">
 					<div class="contact-section__note-row">
 						<dt>Бренды в поставке</dt>
-						<dd>Официальный партнер Haier и КЗТО. Также поставляем Zehnder, Arbonia, Rifar.</dd>
+						<dd>Официальный партнер Haier. Также поставляем радиаторы КЗТО, Zehnder, Arbonia, Rifar.</dd>
 					</div>
 					<div class="contact-section__note-row">
 						<dt>Формат работы</dt>

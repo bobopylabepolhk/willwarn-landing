@@ -69,13 +69,16 @@
 	}
 
 	.brands-list {
+		width: 100%;
 		border-top: 1px solid $border-subtle;
 
 		&__item {
+			width: 100%;
+			max-width: none;
 			display: grid;
-			grid-template-columns: 1fr 1.35fr;
-			gap: 2rem;
-			padding-block: 1.75rem;
+			grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.4fr);
+			gap: clamp(2rem, 5vw, 5rem);
+			padding-block: 1.875rem;
 			padding-left: 1.25rem;
 			border-bottom: 1px solid $border-subtle;
 			border-left: 2px solid transparent;
@@ -87,7 +90,8 @@
 
 			@include tablet {
 				grid-template-columns: 1fr;
-				gap: 0.75rem;
+				gap: 0.875rem;
+				padding-left: 1rem;
 			}
 		}
 
@@ -96,6 +100,7 @@
 			flex-direction: column;
 			align-items: flex-start;
 			gap: 0.75rem;
+			min-width: 0;
 		}
 
 		&__logo {
@@ -129,6 +134,8 @@
 
 		&__summary {
 			color: $text-secondary;
+			max-width: 64ch;
+			justify-self: start;
 		}
 	}
 </style>

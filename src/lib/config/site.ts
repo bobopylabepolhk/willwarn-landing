@@ -53,9 +53,9 @@ export const BRAND_PARTNERS: BrandPartner[] = [
 		name: 'КЗТО',
 		logo: '/brand/partners/kzto.svg',
 		logoVariant: 'tall',
-		origin: 'Официальный партнер',
+		origin: 'Россия',
 		category: 'Трубчатые радиаторы и конвекторы',
-		isOfficialPartner: true,
+		isOfficialPartner: false,
 		summary:
 			'Российские стальные трубчатые радиаторы серий Гармония и Соэль, а также внутрипольные и напольные конвекторы под высокое давление городских сетей.'
 	},
