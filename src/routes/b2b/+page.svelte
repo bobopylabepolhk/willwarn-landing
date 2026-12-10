@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { heroEntrance } from '$lib/actions/heroEntrance';
+	import { reveal } from '$lib/actions/reveal';
 	import ContactForm from '$lib/components/ContactForm.svelte';
 	import PartnerBrands from '$lib/components/PartnerBrands.svelte';
 
@@ -61,7 +63,7 @@
 	/>
 </svelte:head>
 
-<section class="page-hero" aria-labelledby="b2b-hero-title">
+<section class="page-hero" aria-labelledby="b2b-hero-title" use:heroEntrance>
 	<div class="page-hero__backdrop" aria-hidden="true">
 		<img src="/images/b2b-architectural-space.svg" alt="" fetchpriority="high" />
 		<div class="page-hero__scrim"></div>
@@ -80,11 +82,11 @@
 
 <section class="b2b-benefits" aria-labelledby="b2b-benefits-heading">
 	<div class="container">
-		<h2 id="b2b-benefits-heading">Почему проектные команды работают с Willwarm</h2>
+		<h2 id="b2b-benefits-heading" use:reveal>Почему проектные команды работают с Willwarm</h2>
 
 		<div class="benefits-grid">
-			{#each b2bBenefits as item (item.title)}
-				<div class="benefits-grid__item">
+			{#each b2bBenefits as item, i (item.title)}
+				<div class="benefits-grid__item" use:reveal={{ delay: (i % 2) * 80 }}>
 					<h3>{item.title}</h3>
 					<p>{item.description}</p>
 				</div>
@@ -95,14 +97,14 @@
 
 <section class="b2b-sequence" aria-labelledby="b2b-sequence-heading">
 	<div class="container">
-		<div class="b2b-sequence__header">
+		<div class="b2b-sequence__header" use:reveal>
 			<h2 id="b2b-sequence-heading">Порядок комплектации и отгрузки</h2>
 			<p>Без лишней бюрократии и навязанных монтажных бригад: вы получаете проверенное оборудование точно в срок.</p>
 		</div>
 
 		<ol class="sequence-list">
-			{#each workflowSteps as item (item.step)}
-				<li class="sequence-list__item">
+			{#each workflowSteps as item, i (item.step)}
+				<li class="sequence-list__item" use:reveal={{ delay: i * 70 }}>
 					<span class="sequence-list__num">{item.step}</span>
 					<div class="sequence-list__body">
 						<h3>{item.title}</h3>
@@ -158,8 +160,8 @@
 			position: absolute;
 			inset: 0;
 			background:
-				linear-gradient(90deg, rgba(10, 10, 10, 0.94) 0%, rgba(10, 10, 10, 0.72) 52%, rgba(10, 10, 10, 0.22) 100%),
-				linear-gradient(180deg, rgba(10, 10, 10, 0.56) 0%, rgba(10, 10, 10, 0.12) 40%, rgba(10, 10, 10, 0.9) 100%);
+				linear-gradient(90deg, rgba(10, 10, 10, 0.96) 0%, rgba(10, 10, 10, 0.8) 54%, rgba(10, 10, 10, 0.42) 100%),
+				linear-gradient(180deg, rgba(10, 10, 10, 0.7) 0%, rgba(10, 10, 10, 0.34) 42%, rgba(10, 10, 10, 0.95) 100%);
 		}
 
 		&__content {

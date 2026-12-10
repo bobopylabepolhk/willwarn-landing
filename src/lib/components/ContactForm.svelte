@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { reveal } from '$lib/actions/reveal';
 	import {
 		CONTACT_CHANNELS,
 		validateContactPayload,
@@ -127,7 +128,7 @@
 <section {id} class="contact-section" aria-labelledby={`${id}-heading`}>
 	<div class="container">
 		<div class="contact-section__layout">
-			<div class="contact-section__info">
+			<div class="contact-section__info" use:reveal>
 				<h2 id={`${id}-heading`}>{heading}</h2>
 				<p class="contact-section__lead">{subheading}</p>
 
@@ -143,7 +144,7 @@
 				</dl>
 			</div>
 
-			<div class="contact-card">
+			<div class="contact-card" use:reveal={{ delay: 90 }}>
 				{#if submittedResult}
 					<div class="contact-success" role="status" aria-live="polite">
 						<h3>Заявка {submittedResult.id} принята</h3>

@@ -1,7 +1,9 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
+	import { reveal } from '$lib/actions/reveal';
 	import { SITE_CONFIG } from '$lib/config/site';
 
-	type ReelKey = 'radiators' | 'ac';
+	type ReelKey = 'ac' | 'radiators';
 
 	interface ReelItem {
 		id: ReelKey;
@@ -10,11 +12,24 @@
 		brands: string;
 		description: string;
 		poster: string;
-		videoUrl: string | null;
+		desktopVideoUrl: string | null;
+		mobileVideoUrl: string | null;
 		alt: string;
 	}
 
 	const reels: ReelItem[] = [
+		{
+			id: 'ac',
+			tabLabel: 'Кондиционеры и климат Haier',
+			title: 'Надежные климатические блоки и сплит-системы для дома и бизнеса',
+			brands: 'Haier (официальный партнер)',
+			description:
+				'Бытовые сплит-системы, мульти-сплит комплексы, полупромышленные и тепловые насосы Haier. Официальная поставка, заводская гарантия и подбор мощности по площади и нагрузке.',
+			poster: SITE_CONFIG.productShowcase.acPoster,
+			desktopVideoUrl: SITE_CONFIG.productShowcase.acVideoDesktopUrl,
+			mobileVideoUrl: SITE_CONFIG.productShowcase.acVideoMobileUrl,
+			alt: 'Демонстрация наружного климатического блока Haier в темной студии'
+		},
 		{
 			id: 'radiators',
 			tabLabel: 'Дизайнерские радиаторы',
@@ -23,29 +38,75 @@
 			description:
 				'Вертикальные и горизонтальные трубчатые модели, внутрипольные конвекторы и биметаллические секции под рабочее давление городских сетей Санкт-Петербурга и автономных домов.',
 			poster: SITE_CONFIG.productShowcase.radiatorsPoster,
-			videoUrl: SITE_CONFIG.productShowcase.radiatorsVideoUrl,
+			desktopVideoUrl: SITE_CONFIG.productShowcase.radiatorsVideoUrl,
+			mobileVideoUrl: SITE_CONFIG.productShowcase.radiatorsVideoUrl,
 			alt: 'Студийная 3D-визуализация стального трубчатого радиатора в темно-графитовом исполнении'
-		},
-		{
-			id: 'ac',
-			tabLabel: 'Кондиционеры Haier',
-			title: 'Тихая инверторная система с чистой архитектурой корпуса',
-			brands: 'Haier (официальный партнер)',
-			description:
-				'Сплит-системы и мульти-сплит комплексы для спален, гостиных и коммерческих помещений. Официальная поставка, заводская гарантия и подбор мощности по площади и остеклению.',
-			poster: SITE_CONFIG.productShowcase.acPoster,
-			videoUrl: SITE_CONFIG.productShowcase.acVideoUrl,
-			alt: 'Студийная 3D-визуализация настенного инверторного кондиционера Haier в темном матовом корпусе'
 		}
 	];
 
-	let activeKey = $state<ReelKey>('radiators');
+	let activeKey = $state<ReelKey>('ac');
+	let isMobileViewport = $state(false);
+	let reducedMotion = $state(false);
+	let videoEl: HTMLVideoElement | undefined = $state();
+	let isStageInView = $state(false);
+
 	const current = $derived(reels.find((item) => item.id === activeKey) ?? reels[0]);
+	const activeVideoUrl = $derived(
+		isMobileViewport ? current.mobileVideoUrl : current.desktopVideoUrl
+	);
+
+	onMount(() => {
+		const mqMobile = window.matchMedia('(max-width: 768px)');
+		const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+		isMobileViewport = mqMobile.matches;
+		reducedMotion = mqReduced.matches;
+
+		const onMobileChange = (e: MediaQueryListEvent) => {
+			isMobileViewport = e.matches;
+		};
+		const onReducedChange = (e: MediaQueryListEvent) => {
+			reducedMotion = e.matches;
+		};
+
+		mqMobile.addEventListener('change', onMobileChange);
+		mqReduced.addEventListener('change', onReducedChange);
+
+		let observer: IntersectionObserver | undefined;
+		if (videoEl) {
+			observer = new IntersectionObserver(
+				(entries) => {
+					for (const entry of entries) {
+						isStageInView = entry.isIntersecting;
+					}
+				},
+				{ threshold: 0.15 }
+			);
+			observer.observe(videoEl);
+		}
+
+		return () => {
+			mqMobile.removeEventListener('change', onMobileChange);
+			mqReduced.removeEventListener('change', onReducedChange);
+			observer?.disconnect();
+		};
+	});
+
+	$effect(() => {
+		if (!videoEl || !activeVideoUrl) return;
+		if (reducedMotion || !isStageInView) {
+			videoEl.pause();
+		} else {
+			videoEl.play().catch(() => {
+				// Autoplay may be blocked by browser battery-saver settings; poster stays crisp.
+			});
+		}
+	});
 </script>
 
 <section class="reel-stage" aria-labelledby="reel-stage-heading">
 	<div class="container">
-		<div class="reel-stage__header">
+		<div class="reel-stage__header" use:reveal>
 			<div class="reel-stage__heading-wrap">
 				<h2 id="reel-stage-heading">Инженерная эстетика в деталях</h2>
 				<p class="reel-stage__intro">
@@ -69,16 +130,18 @@
 			</div>
 		</div>
 
-		<div class="reel-stage__frame">
+		<div class="reel-stage__frame" use:reveal={{ delay: 90 }}>
 			<div class="reel-stage__media">
-				{#if current.videoUrl}
+				{#if activeVideoUrl}
 					<video
-						src={current.videoUrl}
+						bind:this={videoEl}
+						src={activeVideoUrl}
 						poster={current.poster}
-						autoplay
+						autoplay={!reducedMotion}
 						muted
 						loop
 						playsinline
+						preload="metadata"
 						aria-label={current.alt}
 					></video>
 				{:else}

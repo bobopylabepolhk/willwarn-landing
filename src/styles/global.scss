@@ -195,3 +195,29 @@ ol {
 		}
 	}
 }
+
+.reveal-ready {
+	opacity: 0;
+	transform: translate3d(0, 22px, 0);
+	transition:
+		opacity 520ms $ease-out,
+		transform 520ms $ease-out;
+
+	@include mobile {
+		transform: translate3d(0, 14px, 0);
+		transition:
+			opacity 420ms $ease-out,
+			transform 420ms $ease-out;
+	}
+
+	@include reduced-motion {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+}
+
+.reveal-visible {
+	opacity: 1;
+	transform: translate3d(0, 0, 0);
+}

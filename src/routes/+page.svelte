@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { heroEntrance } from '$lib/actions/heroEntrance';
+	import { reveal } from '$lib/actions/reveal';
 	import ContactForm from '$lib/components/ContactForm.svelte';
 	import PartnerBrands from '$lib/components/PartnerBrands.svelte';
 	import ProductReelStage from '$lib/components/ProductReelStage.svelte';
@@ -13,7 +15,7 @@
 	/>
 </svelte:head>
 
-<section class="hero" aria-labelledby="home-hero-title">
+<section class="hero" aria-labelledby="home-hero-title" use:heroEntrance>
 	<div class="hero__backdrop" aria-hidden="true">
 		<img src="/images/hero-climate-stage.jpg" alt="" fetchpriority="high" />
 		<div class="hero__scrim"></div>
@@ -40,7 +42,7 @@
 
 <section class="segments-section" aria-labelledby="segments-heading">
 	<div class="container">
-		<div class="segments-section__header">
+		<div class="segments-section__header" use:reveal>
 			<h2 id="segments-heading">Два формата работы под вашу задачу</h2>
 			<p>
 				Отдельные условия комплектации для проектных бюро, застройщиков и частных владельцев жилья.
@@ -48,7 +50,7 @@
 		</div>
 
 		<div class="segments-grid">
-			<a class="segment-portal" href="/b2b">
+			<a class="segment-portal" href="/b2b" use:reveal>
 				<div class="segment-portal__media">
 					<img
 						src="/images/b2b-architectural-space.svg"
@@ -65,7 +67,7 @@
 				</div>
 			</a>
 
-			<a class="segment-portal" href="/b2c">
+			<a class="segment-portal" href="/b2c" use:reveal={{ delay: 90 }}>
 				<div class="segment-portal__media">
 					<img
 						src="/images/b2c-residential-comfort.jpg"
@@ -87,7 +89,7 @@
 
 <section class="logistics-section" aria-labelledby="logistics-heading">
 	<div class="container">
-		<div class="logistics-section__grid">
+		<div class="logistics-section__grid" use:reveal>
 			<h2 id="logistics-heading">{SITE_CONFIG.shippingPartner.title}</h2>
 			<div class="logistics-section__copy">
 				<p>{SITE_CONFIG.shippingPartner.description}</p>
@@ -143,8 +145,14 @@
 			position: absolute;
 			inset: 0;
 			background:
-				linear-gradient(90deg, rgba(10, 10, 10, 0.92) 0%, rgba(10, 10, 10, 0.65) 48%, rgba(10, 10, 10, 0.18) 100%),
-				linear-gradient(180deg, rgba(10, 10, 10, 0.52) 0%, rgba(10, 10, 10, 0.08) 38%, rgba(10, 10, 10, 0.88) 100%);
+				linear-gradient(90deg, rgba(10, 10, 10, 0.96) 0%, rgba(10, 10, 10, 0.8) 52%, rgba(10, 10, 10, 0.44) 100%),
+				linear-gradient(180deg, rgba(10, 10, 10, 0.7) 0%, rgba(10, 10, 10, 0.34) 44%, rgba(10, 10, 10, 0.95) 100%);
+
+			@include mobile {
+				background:
+					linear-gradient(90deg, rgba(10, 10, 10, 0.92) 0%, rgba(10, 10, 10, 0.72) 100%),
+					linear-gradient(180deg, rgba(10, 10, 10, 0.72) 0%, rgba(10, 10, 10, 0.56) 44%, rgba(10, 10, 10, 0.96) 100%);
+			}
 		}
 
 		&__content {

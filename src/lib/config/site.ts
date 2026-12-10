@@ -32,8 +32,9 @@ export const SITE_CONFIG = {
 	productShowcase: {
 		radiatorsVideoUrl: null as string | null,
 		radiatorsPoster: '/images/showcase-radiator-render.jpg',
-		acVideoUrl: null as string | null,
-		acPoster: '/images/showcase-haier-ac-render.svg'
+		acVideoDesktopUrl: '/videos/demovid-desktop.mp4',
+		acVideoMobileUrl: '/videos/demovid-mobile.mp4',
+		acPoster: '/images/demovid-poster.jpg'
 	}
 } as const;
 

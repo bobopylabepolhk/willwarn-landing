@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { heroEntrance } from '$lib/actions/heroEntrance';
+	import { reveal } from '$lib/actions/reveal';
 	import ContactForm from '$lib/components/ContactForm.svelte';
 	import PartnerBrands from '$lib/components/PartnerBrands.svelte';
 
@@ -67,7 +69,7 @@
 	/>
 </svelte:head>
 
-<section class="page-hero" aria-labelledby="b2c-hero-title">
+<section class="page-hero" aria-labelledby="b2c-hero-title" use:heroEntrance>
 	<div class="page-hero__backdrop" aria-hidden="true">
 		<img src="/images/b2c-residential-comfort.jpg" alt="" fetchpriority="high" />
 		<div class="page-hero__scrim"></div>
@@ -86,7 +88,7 @@
 
 <section class="scenario-section" aria-labelledby="scenario-heading">
 	<div class="container">
-		<div class="scenario-section__header">
+		<div class="scenario-section__header" use:reveal>
 			<h2 id="scenario-heading">Выберите тип вашего жилья</h2>
 			<div class="scenario-tabs" role="tablist" aria-label="Тип жилья">
 				{#each scenarios as item (item.id)}
@@ -104,7 +106,7 @@
 			</div>
 		</div>
 
-		<div class="scenario-panel" role="tabpanel">
+		<div class="scenario-panel" role="tabpanel" use:reveal={{ delay: 80 }}>
 			<div class="scenario-panel__main">
 				<h3>{currentScenario.title}</h3>
 				<p>{currentScenario.recommendation}</p>
@@ -123,9 +125,9 @@
 
 <section class="b2c-guarantees" aria-labelledby="b2c-guarantees-heading">
 	<div class="container">
-		<h2 id="b2c-guarantees-heading">Честная поставка без навязанных услуг</h2>
+		<h2 id="b2c-guarantees-heading" use:reveal>Честная поставка без навязанных услуг</h2>
 
-		<div class="guarantees-grid">
+		<div class="guarantees-grid" use:reveal={{ delay: 80 }}>
 			<div class="guarantees-grid__item">
 				<h3>Подбор по техническим параметрам</h3>
 				<p>
@@ -193,8 +195,8 @@
 			position: absolute;
 			inset: 0;
 			background:
-				linear-gradient(90deg, rgba(10, 10, 10, 0.94) 0%, rgba(10, 10, 10, 0.7) 50%, rgba(10, 10, 10, 0.2) 100%),
-				linear-gradient(180deg, rgba(10, 10, 10, 0.56) 0%, rgba(10, 10, 10, 0.12) 40%, rgba(10, 10, 10, 0.9) 100%);
+				linear-gradient(90deg, rgba(10, 10, 10, 0.96) 0%, rgba(10, 10, 10, 0.8) 52%, rgba(10, 10, 10, 0.42) 100%),
+				linear-gradient(180deg, rgba(10, 10, 10, 0.7) 0%, rgba(10, 10, 10, 0.34) 42%, rgba(10, 10, 10, 0.95) 100%);
 		}
 
 		&__content {

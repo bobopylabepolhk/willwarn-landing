@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { reveal } from '$lib/actions/reveal';
 	import { BRAND_PARTNERS } from '$lib/config/site';
 
 	interface Props {
@@ -12,14 +13,18 @@
 
 <section {id} class="brands-section" aria-labelledby={`${id}-heading`}>
 	<div class="container">
-		<div class="brands-section__header">
+		<div class="brands-section__header" use:reveal>
 			<h2 id={`${id}-heading`}>{heading}</h2>
 			<p class="brands-section__intro">{description}</p>
 		</div>
 
 		<ul class="brands-list">
-			{#each BRAND_PARTNERS as brand (brand.name)}
-				<li class="brands-list__item" class:is-partner={brand.isOfficialPartner}>
+			{#each BRAND_PARTNERS as brand, i (brand.name)}
+				<li
+					class="brands-list__item"
+					class:is-partner={brand.isOfficialPartner}
+					use:reveal={{ delay: i * 50 }}
+				>
 					<div class="brands-list__brand">
 						<img
 							src={brand.logo}
