@@ -17,7 +17,18 @@
 
 <section class="hero" aria-labelledby="home-hero-title" use:heroEntrance>
 	<div class="hero__backdrop" aria-hidden="true">
-		<img src="/images/hero-climate-stage.jpg" alt="" fetchpriority="high" />
+		<img
+			class="hero__img hero__img--dark"
+			src="/images/hero-climate-stage.jpg"
+			alt=""
+			fetchpriority="high"
+		/>
+		<img
+			class="hero__img hero__img--light"
+			src="/images/hero-climate-stage-light.jpg"
+			alt=""
+			decoding="async"
+		/>
 		<div class="hero__scrim"></div>
 	</div>
 
@@ -26,7 +37,7 @@
 			Климат и тепло для архитектуры Санкт-Петербурга
 		</h1>
 		<p class="hero__lead">
-			Поставляем кондиционеры и дизайнерские радиаторы без монтажа: от единичных квартир до коммерческих объектов.
+			Поставляем кондиционеры и дизайнерские радиаторы от единичных квартир до коммерческих объектов, а для установки подключаем монтажного партнера со скидкой для клиентов Willwarm.
 		</p>
 		<a class="btn-primary hero__cta" href="#contact">Подобрать оборудование</a>
 	</div>
@@ -132,26 +143,51 @@
 			position: absolute;
 			inset: 0;
 			z-index: 0;
+		}
 
-			img {
-				width: 100%;
-				height: 100%;
-				object-fit: cover;
-				object-position: 68% center;
+		&__img {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			object-position: 68% center;
+
+			&--light {
+				opacity: 0;
+				visibility: hidden;
+			}
+		}
+
+		:global(:root[data-theme='light']) &__img--dark {
+			opacity: 0;
+			visibility: hidden;
+		}
+
+		:global(:root[data-theme='light']) &__img--light {
+			opacity: 1;
+			visibility: visible;
+		}
+
+		@media (prefers-color-scheme: light) {
+			:global(:root:not([data-theme='dark'])) &__img--dark {
+				opacity: 0;
+				visibility: hidden;
+			}
+
+			:global(:root:not([data-theme='dark'])) &__img--light {
+				opacity: 1;
+				visibility: visible;
 			}
 		}
 
 		&__scrim {
 			position: absolute;
 			inset: 0;
-			background:
-				linear-gradient(90deg, rgba(10, 10, 10, 0.96) 0%, rgba(10, 10, 10, 0.8) 52%, rgba(10, 10, 10, 0.44) 100%),
-				linear-gradient(180deg, rgba(10, 10, 10, 0.7) 0%, rgba(10, 10, 10, 0.34) 44%, rgba(10, 10, 10, 0.95) 100%);
+			background: $hero-scrim-desktop;
 
 			@include mobile {
-				background:
-					linear-gradient(90deg, rgba(10, 10, 10, 0.92) 0%, rgba(10, 10, 10, 0.72) 100%),
-					linear-gradient(180deg, rgba(10, 10, 10, 0.72) 0%, rgba(10, 10, 10, 0.56) 44%, rgba(10, 10, 10, 0.96) 100%);
+				background: $hero-scrim-mobile;
 			}
 		}
 
@@ -208,31 +244,27 @@
 	.segment-portal {
 		display: flex;
 		flex-direction: column;
-		background-color: $bg-monolith;
+		background-color: $bg-surface;
 		border: 1px solid $border-subtle;
 		border-radius: $radius-lg;
-		overflow: hidden;
-		transition:
-			border-color $duration-base $ease-out,
-			transform $duration-base $ease-out;
+		overflow: clip;
+		transition: border-color $duration-base $ease-out;
 
 		&:hover {
 			border-color: $accent-ember-border;
-			transform: translateY(-2px);
 
 			.segment-portal__media img {
 				transform: scale(1.03);
 			}
 
 			.segment-portal__action {
-				color: $accent-ember-hover;
+				color: $accent-ember;
 			}
 		}
 
 		@include reduced-motion {
 			transition: border-color $duration-base $ease-out;
 			&:hover {
-				transform: none;
 				.segment-portal__media img {
 					transform: none;
 				}
@@ -242,13 +274,16 @@
 		&__media {
 			position: relative;
 			aspect-ratio: 16 / 10;
-			overflow: hidden;
-			background-color: $bg-obsidian;
+			overflow: clip;
+			background-color: $bg-surface;
+			border-bottom: 1px solid $border-subtle;
 
 			img {
 				width: 100%;
 				height: 100%;
 				object-fit: cover;
+				backface-visibility: hidden;
+				will-change: transform;
 				transition: transform 500ms $ease-out;
 			}
 		}
@@ -256,7 +291,7 @@
 		&__scrim {
 			position: absolute;
 			inset: 0;
-			background: linear-gradient(180deg, rgba(10, 10, 10, 0) 45%, rgba(18, 18, 18, 0.95) 100%);
+			background: $portal-scrim;
 		}
 
 		&__body {

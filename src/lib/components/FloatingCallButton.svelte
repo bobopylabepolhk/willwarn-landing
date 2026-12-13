@@ -141,7 +141,7 @@
 		<g class="fc-phone">
 			<path
 				d="M8.55 6.8H11.65C12.22 6.8 12.71 7.21 12.81 7.77L13.5 11.5C13.58 11.95 13.38 12.41 13 12.66L11.2 13.86C12.34 16.21 14.09 17.96 16.44 19.1L17.64 17.3C17.89 16.92 18.35 16.72 18.8 16.8L22.53 17.49C23.09 17.59 23.5 18.08 23.5 18.65V21.75C23.5 23.08 22.36 24.13 21.04 24C13.52 23.25 7.05 16.78 6.3 9.26C6.17 7.94 7.22 6.8 8.55 6.8Z"
-				stroke="#FFFFFF"
+				stroke="currentColor"
 				stroke-width="2"
 				stroke-linecap="round"
 				stroke-linejoin="round"
@@ -149,14 +149,14 @@
 			<path
 				class="fc-arc-1"
 				d="M17.2 8.2C19.95 8.55 22.15 10.75 22.5 13.5"
-				stroke="#FFFFFF"
+				stroke="currentColor"
 				stroke-width="1.8"
 				stroke-linecap="round"
 			/>
 			<path
 				class="fc-arc-2"
 				d="M17.5 4.8C22.05 5.25 25.65 8.85 26.1 13.4"
-				stroke="#FFFFFF"
+				stroke="currentColor"
 				stroke-width="1.8"
 				stroke-linecap="round"
 			/>
@@ -164,7 +164,7 @@
 
 		<!-- Willwarm geometric WW mark centered inside 32x32 -->
 		<g class="fc-ww">
-			<g transform="translate(3.5, 9.2) scale(0.223)" fill="#FFFFFF">
+			<g transform="translate(3.5, 9.2) scale(0.223)" fill="currentColor">
 				<path
 					fill-rule="evenodd"
 					clip-rule="evenodd"
@@ -190,12 +190,10 @@
 		align-items: center;
 		justify-content: center;
 		background-color: $accent-ember;
-		color: #ffffff;
-		border: 1px solid rgba(255, 255, 255, 0.16);
+		color: $text-on-accent;
+		border: 1px solid $fab-border;
 		border-radius: 16px;
-		box-shadow:
-			0 12px 28px rgba(0, 0, 0, 0.55),
-			0 0 0 1px rgba(234, 88, 12, 0.35);
+		box-shadow: $fab-shadow;
 		transition:
 			background-color $duration-fast $ease-out,
 			transform $duration-fast $ease-out;

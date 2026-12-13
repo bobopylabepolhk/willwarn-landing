@@ -1,5 +1,6 @@
 export interface BrandPartner {
 	name: string;
+	logoKey: 'haier' | 'kzto' | 'zehnder' | 'arbonia' | 'rifar';
 	logo: string;
 	logoVariant: 'wide' | 'tall' | 'badge';
 	origin: string;
@@ -20,18 +21,20 @@ export const SITE_CONFIG = {
 	maxHref: 'https://max.ru',
 	email: 'sales@willwarm.ru',
 	emailHref: 'mailto:sales@willwarm.ru',
-	hours: 'Пн–Пт 09:00–19:00, Сб 10:00–17:00',
-	address: 'Санкт-Петербург, адрес склада и офиса уточняется при оформлении отгрузки',
-	legalNote: 'ИП / ООО «Уиллварм», Санкт-Петербург. Поставка климатического и отопительного оборудования без монтажных работ.',
+	supportEmail: 'support@willwarm.ru',
+	supportEmailHref: 'mailto:support@willwarm.ru',
+	legalNote:
+		'ИП САВЧЕНКО АНАТОЛИЙ АНДРЕЕВИЧ, Санкт-Петербург. WILLWARM ',
 	shippingPartner: {
-		title: 'Отлаженная логистика с профильным транспортным партнером',
+		title: 'Отлаженная логистика и партнерский монтаж со скидкой',
 		description:
-			'Мы не занимаемся монтажом и не держим розничный зал ради наценки. Все ресурсы сосредоточены на прямых поставках оборудования, проверке комплектности и аккуратной доставке через проверенного партнера по Санкт-Петербургу, Ленинградской области и регионам России.'
+			'Мы не держим розничный зал ради наценки и концентрируемся на прямых поставках оборудования, проверке комплектности и аккуратной доставке через профильного партнера. Монтаж передаём проверенному партнеру - клиентам WILLWARM скидки.'
 	},
-	// Drop rendered .mp4 product videos into static/videos/ and set these URLs when ready.
+	// Product showcase media URLs in static/videos/ and static/images/
 	productShowcase: {
-		radiatorsVideoUrl: null as string | null,
-		radiatorsPoster: '/images/showcase-radiator-render.jpg',
+		radiatorsVideoDesktopUrl: '/videos/videoplayback-1.mp4',
+		radiatorsVideoMobileUrl: '/videos/videoplayback-1-mobile.mp4',
+		radiatorsPoster: '/images/videoplayback-1-poster.jpg',
 		acVideoDesktopUrl: '/videos/demovid-desktop.mp4',
 		acVideoMobileUrl: '/videos/demovid-mobile.mp4',
 		acPoster: '/images/demovid-poster.jpg'
@@ -41,6 +44,7 @@ export const SITE_CONFIG = {
 export const BRAND_PARTNERS: BrandPartner[] = [
 	{
 		name: 'Haier',
+		logoKey: 'haier',
 		logo: '/brand/partners/haier.svg',
 		logoVariant: 'wide',
 		origin: 'Официальный партнер',
@@ -51,6 +55,7 @@ export const BRAND_PARTNERS: BrandPartner[] = [
 	},
 	{
 		name: 'КЗТО',
+		logoKey: 'kzto',
 		logo: '/brand/partners/kzto.svg',
 		logoVariant: 'tall',
 		origin: 'Россия',
@@ -61,6 +66,7 @@ export const BRAND_PARTNERS: BrandPartner[] = [
 	},
 	{
 		name: 'Zehnder',
+		logoKey: 'zehnder',
 		logo: '/brand/partners/zehnder.svg',
 		logoVariant: 'wide',
 		origin: 'Швейцария и Германия',
@@ -71,6 +77,7 @@ export const BRAND_PARTNERS: BrandPartner[] = [
 	},
 	{
 		name: 'Arbonia',
+		logoKey: 'arbonia',
 		logo: '/brand/partners/arbonia.svg',
 		logoVariant: 'wide',
 		origin: 'Германия и Швейцария',
@@ -81,6 +88,7 @@ export const BRAND_PARTNERS: BrandPartner[] = [
 	},
 	{
 		name: 'Rifar',
+		logoKey: 'rifar',
 		logo: '/brand/partners/rifar.svg',
 		logoVariant: 'badge',
 		origin: 'Россия',

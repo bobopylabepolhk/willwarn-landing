@@ -99,7 +99,7 @@
 	<div class="container">
 		<div class="b2b-sequence__header" use:reveal>
 			<h2 id="b2b-sequence-heading">Порядок комплектации и отгрузки</h2>
-			<p>Без лишней бюрократии и навязанных монтажных бригад: вы получаете проверенное оборудование точно в срок.</p>
+			<p>Без лишней бюрократии: вы получаете проверенное оборудование точно в срок, а при необходимости можете привлечь нашего монтажного партнера на льготных условиях Willwarm.</p>
 		</div>
 
 		<ol class="sequence-list">
@@ -159,9 +159,11 @@
 		&__scrim {
 			position: absolute;
 			inset: 0;
-			background:
-				linear-gradient(90deg, rgba(10, 10, 10, 0.96) 0%, rgba(10, 10, 10, 0.8) 54%, rgba(10, 10, 10, 0.42) 100%),
-				linear-gradient(180deg, rgba(10, 10, 10, 0.7) 0%, rgba(10, 10, 10, 0.34) 42%, rgba(10, 10, 10, 0.95) 100%);
+			background: $page-hero-scrim-desktop;
+
+			@include mobile {
+				background: $page-hero-scrim-mobile;
+			}
 		}
 
 		&__content {
@@ -229,7 +231,7 @@
 	.b2b-sequence {
 		padding-block: clamp(4.5rem, 8vw, 7rem);
 		border-top: 1px solid $border-subtle;
-		background-color: $bg-monolith;
+		background-color: $bg-surface;
 
 		&__header {
 			display: flex;
@@ -264,7 +266,7 @@
 			font-family: $font-display;
 			font-size: $text-sm;
 			font-weight: 700;
-			color: $accent-ember-hover;
+			color: $accent-ember-text;
 		}
 
 		&__body {

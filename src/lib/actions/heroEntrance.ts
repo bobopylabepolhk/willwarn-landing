@@ -9,17 +9,17 @@ export function heroEntrance(node: HTMLElement) {
 	const isMobile = window.matchMedia('(max-width: 640px)').matches;
 
 	const ctx = gsap.context(() => {
-		const backdropImg = node.querySelector('.hero__backdrop img, .page-hero__backdrop img');
+		const backdrop = node.querySelector('.hero__backdrop, .page-hero__backdrop');
 		const heading = node.querySelector('h1');
 		const lead = node.querySelector('.hero__lead, .page-hero__lead');
 		const cta = node.querySelector('.btn-primary');
 
 		const items = [heading, lead, cta].filter((el): el is HTMLElement => Boolean(el));
 
-		if (backdropImg) {
+		if (backdrop) {
 			gsap.fromTo(
-				backdropImg,
-				{ scale: isMobile ? 1.02 : 1.045, opacity: 0.72 },
+				backdrop,
+				{ scale: isMobile ? 1.02 : 1.045, opacity: 0.78 },
 				{
 					scale: 1,
 					opacity: 1,

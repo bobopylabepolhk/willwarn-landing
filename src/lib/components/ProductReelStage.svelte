@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import { reveal } from '$lib/actions/reveal';
+	import VideoShowcase from '$lib/components/VideoShowcase.svelte';
 	import { SITE_CONFIG } from '$lib/config/site';
 
 	type ReelKey = 'ac' | 'radiators';
@@ -38,70 +38,15 @@
 			description:
 				'Вертикальные и горизонтальные трубчатые модели, внутрипольные конвекторы и биметаллические секции под рабочее давление городских сетей Санкт-Петербурга и автономных домов.',
 			poster: SITE_CONFIG.productShowcase.radiatorsPoster,
-			desktopVideoUrl: SITE_CONFIG.productShowcase.radiatorsVideoUrl,
-			mobileVideoUrl: SITE_CONFIG.productShowcase.radiatorsVideoUrl,
-			alt: 'Студийная 3D-визуализация стального трубчатого радиатора в темно-графитовом исполнении'
+			desktopVideoUrl: SITE_CONFIG.productShowcase.radiatorsVideoDesktopUrl,
+			mobileVideoUrl: SITE_CONFIG.productShowcase.radiatorsVideoMobileUrl,
+			alt: 'Демонстрация стального трубчатого радиатора в темной студии'
 		}
 	];
 
 	let activeKey = $state<ReelKey>('ac');
-	let isMobileViewport = $state(false);
-	let reducedMotion = $state(false);
-	let videoEl: HTMLVideoElement | undefined = $state();
-	let isStageInView = $state(false);
 
 	const current = $derived(reels.find((item) => item.id === activeKey) ?? reels[0]);
-	const activeVideoUrl = $derived(
-		isMobileViewport ? current.mobileVideoUrl : current.desktopVideoUrl
-	);
-
-	onMount(() => {
-		const mqMobile = window.matchMedia('(max-width: 768px)');
-		const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-		isMobileViewport = mqMobile.matches;
-		reducedMotion = mqReduced.matches;
-
-		const onMobileChange = (e: MediaQueryListEvent) => {
-			isMobileViewport = e.matches;
-		};
-		const onReducedChange = (e: MediaQueryListEvent) => {
-			reducedMotion = e.matches;
-		};
-
-		mqMobile.addEventListener('change', onMobileChange);
-		mqReduced.addEventListener('change', onReducedChange);
-
-		let observer: IntersectionObserver | undefined;
-		if (videoEl) {
-			observer = new IntersectionObserver(
-				(entries) => {
-					for (const entry of entries) {
-						isStageInView = entry.isIntersecting;
-					}
-				},
-				{ threshold: 0.15 }
-			);
-			observer.observe(videoEl);
-		}
-
-		return () => {
-			mqMobile.removeEventListener('change', onMobileChange);
-			mqReduced.removeEventListener('change', onReducedChange);
-			observer?.disconnect();
-		};
-	});
-
-	$effect(() => {
-		if (!videoEl || !activeVideoUrl) return;
-		if (reducedMotion || !isStageInView) {
-			videoEl.pause();
-		} else {
-			videoEl.play().catch(() => {
-				// Autoplay may be blocked by browser battery-saver settings; poster stays crisp.
-			});
-		}
-	});
 </script>
 
 <section class="reel-stage" aria-labelledby="reel-stage-heading">
@@ -131,22 +76,25 @@
 		</div>
 
 		<div class="reel-stage__frame" use:reveal={{ delay: 90 }}>
-			<div class="reel-stage__media">
-				{#if activeVideoUrl}
-					<video
-						bind:this={videoEl}
-						src={activeVideoUrl}
-						poster={current.poster}
-						autoplay={!reducedMotion}
-						muted
-						loop
-						playsinline
-						preload="metadata"
-						aria-label={current.alt}
-					></video>
-				{:else}
-					<img src={current.poster} alt={current.alt} />
-				{/if}
+			<div class="reel-stage__stage">
+				{#each reels as item (item.id)}
+					<div
+						class="reel-stage__panel"
+						class:is-active={activeKey === item.id}
+						aria-hidden={activeKey !== item.id}
+					>
+						<VideoShowcase
+							src={item.desktopVideoUrl}
+							mobileSrc={item.mobileVideoUrl}
+							poster={item.poster}
+							alt={item.alt}
+							aspectRatio="16 / 9"
+							preload="auto"
+							active={activeKey === item.id}
+							deactivateDelayMs={280}
+						/>
+					</div>
+				{/each}
 			</div>
 
 			<div class="reel-stage__caption">
@@ -197,7 +145,7 @@
 
 		&__tabs {
 			display: inline-flex;
-			background-color: $bg-monolith;
+			background-color: $bg-surface;
 			border: 1px solid $border-subtle;
 			border-radius: $radius-md;
 			padding: 0.25rem;
@@ -242,34 +190,33 @@
 		}
 
 		&__frame {
-			background-color: $bg-monolith;
+			background-color: $bg-surface;
 			border: 1px solid $border-subtle;
 			border-radius: $radius-lg;
 			overflow: hidden;
 		}
 
-		&__media {
-			position: relative;
-			aspect-ratio: 16 / 9;
-			background-color: $bg-obsidian;
-			overflow: hidden;
+		&__stage {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			background-color: $bg-media-frame;
+		}
 
-			img,
-			video {
-				width: 100%;
-				height: 100%;
-				object-fit: cover;
-				transition: transform 600ms $ease-out;
-			}
+		&__panel {
+			grid-area: 1 / 1 / 2 / 2;
+			opacity: 0;
+			z-index: 1;
+			pointer-events: none;
+			transition: opacity 260ms $ease-out;
 
-			&:hover img {
-				transform: scale(1.02);
+			&.is-active {
+				opacity: 1;
+				z-index: 2;
+				pointer-events: auto;
 			}
 
 			@include reduced-motion {
-				&:hover img {
-					transform: none;
-				}
+				transition: none;
 			}
 		}
 

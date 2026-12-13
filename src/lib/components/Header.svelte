@@ -2,6 +2,7 @@
 	import { page } from '$app/state';
 	import Logo from '$lib/components/Logo.svelte';
 	import SocialIcon from '$lib/components/SocialIcon.svelte';
+	import ThemeToggle from '$lib/components/ThemeToggle.svelte';
 	import { SITE_CONFIG } from '$lib/config/site';
 
 	let scrollY = $state(0);
@@ -15,7 +16,9 @@
 			? '#b2b-contact'
 			: currentPath === '/b2c'
 				? '#b2c-contact'
-				: '#contact'
+				: currentPath === '/'
+					? '#contact'
+					: '/#contact'
 	);
 
 	function closeMobile() {
@@ -52,6 +55,8 @@
 				<SocialIcon name="phone" size={16} />
 				<span>{SITE_CONFIG.phoneDisplay}</span>
 			</a>
+
+			<ThemeToggle />
 
 			<a class="site-header__cta" href={contactHref}>Связаться</a>
 
@@ -128,7 +133,7 @@
 
 		&--scrolled {
 			padding-block: 0.875rem;
-			background-color: rgba(10, 10, 10, 0.9);
+			background-color: $bg-header-scrolled;
 			backdrop-filter: blur(12px);
 			border-bottom-color: $border-subtle;
 		}
@@ -168,13 +173,9 @@
 			white-space: nowrap;
 			transition: color $duration-fast $ease-out;
 
-			&:hover,
-			&.is-active {
-				color: $text-primary;
-			}
-
 			&.is-active {
 				position: relative;
+				color: $text-primary;
 
 				&::after {
 					content: '';
@@ -185,6 +186,10 @@
 					height: 1.5px;
 					background-color: $accent-ember;
 				}
+			}
+
+			&:hover {
+				color: $link-hover;
 			}
 		}
 
@@ -207,12 +212,12 @@
 			transition: color $duration-fast $ease-out;
 
 			:global(svg) {
-				color: $accent-ember-hover;
+				color: $accent-ember-text;
 				flex-shrink: 0;
 			}
 
 			&:hover {
-				color: $accent-ember-hover;
+				color: $accent-ember-text;
 			}
 
 			@include tablet {
@@ -226,7 +231,7 @@
 			justify-content: center;
 			padding: 0.625rem 1.25rem;
 			background-color: $accent-ember;
-			color: #ffffff;
+			color: $text-on-accent;
 			font-family: $font-display;
 			font-size: $text-sm;
 			font-weight: 600;
@@ -291,7 +296,7 @@
 	}
 
 	.mobile-drawer {
-		background-color: rgba(10, 10, 10, 0.98);
+		background-color: $bg-drawer;
 		border-top: 1px solid $border-subtle;
 		border-bottom: 1px solid $border-subtle;
 		margin-top: 0.875rem;
@@ -312,9 +317,12 @@
 			border-bottom: 1px solid $border-subtle;
 			transition: color $duration-fast $ease-out;
 
-			&.is-active,
-			&:hover {
+			&.is-active {
 				color: $text-primary;
+			}
+
+			&:hover {
+				color: $link-hover;
 			}
 		}
 
@@ -327,9 +335,14 @@
 			font-size: $text-body;
 			font-weight: 600;
 			color: $text-primary;
+			transition: color $duration-fast $ease-out;
 
 			:global(svg) {
-				color: $accent-ember-hover;
+				color: $accent-ember-text;
+			}
+
+			&:hover {
+				color: $link-hover;
 			}
 		}
 

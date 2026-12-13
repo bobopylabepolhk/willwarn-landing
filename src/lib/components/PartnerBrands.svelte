@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { reveal } from '$lib/actions/reveal';
+	import PartnerLogo from '$lib/components/PartnerLogo.svelte';
 	import { BRAND_PARTNERS } from '$lib/config/site';
 
 	interface Props {
@@ -26,9 +27,9 @@
 					use:reveal={{ delay: i * 50 }}
 				>
 					<div class="brands-list__brand">
-						<img
-							src={brand.logo}
-							alt={brand.name}
+						<PartnerLogo
+							name={brand.logoKey}
+							label={brand.name}
 							class="brands-list__logo brands-list__logo--{brand.logoVariant}"
 						/>
 						<span class="brands-list__origin" class:is-partner={brand.isOfficialPartner}>
@@ -103,23 +104,23 @@
 			min-width: 0;
 		}
 
-		&__logo {
+		:global(.brands-list__logo) {
 			display: block;
 			width: auto;
-			object-fit: contain;
-			object-position: left center;
+			color: $text-primary;
+			flex-shrink: 0;
+		}
 
-			&--wide {
-				height: 30px;
-			}
+		:global(.brands-list__logo--wide) {
+			height: 30px;
+		}
 
-			&--tall {
-				height: 36px;
-			}
+		:global(.brands-list__logo--tall) {
+			height: 36px;
+		}
 
-			&--badge {
-				height: 34px;
-			}
+		:global(.brands-list__logo--badge) {
+			height: 34px;
 		}
 
 		&__origin {
@@ -127,7 +128,7 @@
 			color: $text-muted;
 
 			&.is-partner {
-				color: $accent-ember-hover;
+				color: $accent-ember-text;
 				font-weight: 500;
 			}
 		}

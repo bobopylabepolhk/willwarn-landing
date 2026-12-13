@@ -4,7 +4,7 @@
 	import ContactForm from '$lib/components/ContactForm.svelte';
 	import PartnerBrands from '$lib/components/PartnerBrands.svelte';
 
-	type ScenarioKey = 'apartment' | 'house' | 'design';
+	type ScenarioKey = 'apartment' | 'house';
 
 	interface ScenarioInfo {
 		id: ScenarioKey;
@@ -19,29 +19,22 @@
 		{
 			id: 'apartment',
 			label: 'Городская квартира',
-			title: 'Стойкость к давлению городских сетей и тишина в спальне',
+			title: 'Надежность для городских сетей и выразительный дизайн в интерьере',
 			recommendation:
-				'Для старого фонда и новостроек с центральным отоплением подбираем приборы с запасом по рабочему давлению, а для охлаждения тихие инверторные сплит-системы.',
-			brands: 'КЗТО (Гармония), Rifar (Base / Monolith / Tubog), Haier',
-			prefill: 'Нужен подбор радиаторов и кондиционера для городской квартиры в Санкт-Петербурге (центральное отопление).'
+				'Для старого фонда и новостроек с центральным отоплением подбираем дизайнерские и трубчатые радиаторы с запасом по рабочему давлению, нестандартной высотой и окраской по палитре RAL, а для спален и гостиных тихие инверторные сплит-системы в лаконичном корпусе.',
+			brands: 'КЗТО (Гармония), Zehnder Charleston, Arbonia, Rifar (Monolith / Tubog), Haier',
+			prefill:
+				'Нужен подбор дизайнерских радиаторов и кондиционера для городской квартиры в Санкт-Петербурге (центральное отопление, цвет и высота под интерьер).'
 		},
 		{
 			id: 'house',
 			label: 'Загородный дом',
-			title: 'Автономное отопление и высокий тепловой комфорт при панорамных окнах',
+			title: 'Архитектурное отопление и тихий климат для панорамного остекления',
 			recommendation:
-				'В частных домах с собственным котлом доступны любые европейские и отечественные трубчатые решения, внутрипольные конвекторы под витражи и мульти-сплит системы на несколько комнат.',
-			brands: 'Zehnder, Arbonia, КЗТО, Haier (мульти-сплит)',
-			prefill: 'Подбираю оборудование для загородного дома (автономное отопление и кондиционирование по комнатам).'
-		},
-		{
-			id: 'design',
-			label: 'Дизайнерский ремонт',
-			title: 'Точная геометрия, нестандартная высота и окраска в цвет стен',
-			recommendation:
-				'Подберем вертикальные и низкие трубчатые радиаторы под ниши, простенки и палитру RAL, а также сплит-системы с лаконичным матовым корпусом.',
-			brands: 'Zehnder Charleston, Arbonia, КЗТО, Haier',
-			prefill: 'Делаем дизайнерский ремонт: нужны высокие трубчатые радиаторы в цвете RAL и лаконичный кондиционер.'
+				'В частных домах с автономным котлом доступны любые европейские и российские дизайнерские линейки: высокие вертикальные и низкие трубчатые радиаторы в цвете стен по RAL, внутрипольные конвекторы под витражи и тихие мульти-сплит системы на несколько комнат.',
+			brands: 'Zehnder Charleston, Arbonia, КЗТО, Rifar Tubog, Haier (мульти-сплит)',
+			prefill:
+				'Подбираю дизайнерские радиаторы (в том числе в цвете RAL), конвекторы и кондиционирование для загородного дома.'
 		}
 	];
 
@@ -100,7 +93,44 @@
 						class:is-active={activeScenario === item.id}
 						onclick={() => (activeScenario = item.id)}
 					>
-						{item.label}
+						{#if item.id === 'apartment'}
+							<svg
+								class="scenario-tabs__icon"
+								width="18"
+								height="18"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="1.8"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" />
+								<path d="M16 11h2a2 2 0 0 1 2 2v8" />
+								<path d="M2 21h20" />
+								<path d="M8 7h1M11 7h1M8 11h1M11 11h1M8 15h1M11 15h1" />
+							</svg>
+						{:else}
+							<svg
+								class="scenario-tabs__icon"
+								width="18"
+								height="18"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="1.8"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M3 10.5L12 3l9 7.5" />
+								<path d="M16.5 6.75V4.5h2v3.9" />
+								<path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5" />
+								<path d="M10 21v-5.5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V21" />
+							</svg>
+						{/if}
+						<span>{item.label}</span>
 					</button>
 				{/each}
 			</div>
@@ -125,7 +155,7 @@
 
 <section class="b2c-guarantees" aria-labelledby="b2c-guarantees-heading">
 	<div class="container">
-		<h2 id="b2c-guarantees-heading" use:reveal>Честная поставка без навязанных услуг</h2>
+		<h2 id="b2c-guarantees-heading" use:reveal>Честная поставка и партнерский монтаж со скидкой</h2>
 
 		<div class="guarantees-grid" use:reveal={{ delay: 80 }}>
 			<div class="guarantees-grid__item">
@@ -141,9 +171,9 @@
 				</p>
 			</div>
 			<div class="guarantees-grid__item">
-				<h3>Аккуратная доставка партнером</h3>
+				<h3>Аккуратная доставка и установка партнером</h3>
 				<p>
-					Транспортный партнер привозит радиаторы и сплит-системы в заводской упаковке в удобное для вас время по Санкт-Петербургу и области.
+					Транспортный партнер привозит оборудование в заводской упаковке, а при необходимости наш монтажный партнер выполнит установку со значительной скидкой, недоступной при прямом обращении без Willwarm.
 				</p>
 			</div>
 		</div>
@@ -194,9 +224,11 @@
 		&__scrim {
 			position: absolute;
 			inset: 0;
-			background:
-				linear-gradient(90deg, rgba(10, 10, 10, 0.96) 0%, rgba(10, 10, 10, 0.8) 52%, rgba(10, 10, 10, 0.42) 100%),
-				linear-gradient(180deg, rgba(10, 10, 10, 0.7) 0%, rgba(10, 10, 10, 0.34) 42%, rgba(10, 10, 10, 0.95) 100%);
+			background: $page-hero-scrim-desktop;
+
+			@include mobile {
+				background: $page-hero-scrim-mobile;
+			}
 		}
 
 		&__content {
@@ -241,7 +273,7 @@
 	.scenario-tabs {
 		display: inline-flex;
 		flex-wrap: wrap;
-		background-color: $bg-monolith;
+		background-color: $bg-surface;
 		border: 1px solid $border-subtle;
 		border-radius: $radius-md;
 		padding: 0.25rem;
@@ -253,6 +285,10 @@
 		}
 
 		&__btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 0.5rem;
 			padding: 0.6875rem 1.25rem;
 			border: 1px solid transparent;
 			border-radius: $radius-sm;
@@ -276,7 +312,16 @@
 				background-color: $accent-ember-tint;
 				border-color: $accent-ember-border;
 				color: $text-primary;
+
+				.scenario-tabs__icon {
+					color: $accent-ember-text;
+				}
 			}
+		}
+
+		&__icon {
+			flex-shrink: 0;
+			transition: color $duration-fast $ease-out;
 		}
 	}
 
@@ -285,7 +330,7 @@
 		grid-template-columns: 1.5fr 1fr;
 		gap: 2.5rem;
 		padding: clamp(1.75rem, 3.5vw, 3rem);
-		background-color: $bg-monolith;
+		background-color: $bg-surface;
 		border: 1px solid $border-subtle;
 		border-radius: $radius-lg;
 

@@ -4,6 +4,27 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="theme-color" content="#0A0A0A" />
+		<script>
+			(() => {
+				try {
+					const stored = localStorage.getItem('willwarm-theme');
+					const hasOverride = stored === 'light' || stored === 'dark';
+					const prefersLight =
+						typeof window.matchMedia === 'function' &&
+						window.matchMedia('(prefers-color-scheme: light)').matches;
+					const resolved = hasOverride ? stored : prefersLight ? 'light' : 'dark';
+					const root = document.documentElement;
+					root.dataset.theme = resolved;
+					root.dataset.themeSource = hasOverride ? 'user' : 'system';
+					const meta = document.querySelector('meta[name="theme-color"]');
+					if (meta) {
+						meta.setAttribute('content', resolved === 'light' ? '#FFFFFF' : '#0A0A0A');
+					}
+				} catch {
+					// Keep CSS fallback if storage is inaccessible
+				}
+			})();
+		</script>
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

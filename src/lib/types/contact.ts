@@ -72,7 +72,8 @@ export function validateContactPayload(payload: ContactPayload): ContactValidati
 	const errors: ContactValidationErrors = {};
 
 	const name = payload.name.trim();
-	const request = payload.request.trim();
+  const request = payload.request.trim();
+  const maxRequestLength = 2000;
 	const contactValue = payload.contactValue.trim();
 
 	if (name.length < 2) {
@@ -81,10 +82,8 @@ export function validateContactPayload(payload: ContactPayload): ContactValidati
 		errors.name = 'Имя не должно превышать 100 символов.';
 	}
 
-	if (request.length < 5) {
-		errors.request = 'Кратко опишите задачу или нужное оборудование.';
-	} else if (request.length > 2000) {
-		errors.request = 'Текст запроса слишком длинный (до 2000 символов).';
+	if (request.length > maxRequestLength) {
+		errors.request = `Текст запроса слишком длинный (до ${maxRequestLength} символов).`;
 	}
 
 	if (!['phone', 'max', 'telegram', 'email'].includes(payload.channel)) {
@@ -109,7 +108,7 @@ export function validateContactPayload(payload: ContactPayload): ContactValidati
 	}
 
 	if (!payload.consent) {
-		errors.consent = 'Необходимо согласие на обработку персональных данных по 152-ФЗ.';
+		errors.consent = 'Необходимо согласие на обработку персональных данных.';
 	}
 
 	return errors;

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { reveal } from '$lib/actions/reveal';
+	import SocialIcon from '$lib/components/SocialIcon.svelte';
 	import {
 		CONTACT_CHANNELS,
 		validateContactPayload,
@@ -32,7 +33,6 @@
 	let contactValue = $state('');
 	let consent = $state(false);
 	let website = $state(''); // honeypot
-	let showPolicyDetails = $state(false);
 
 	let errors = $state<ContactValidationErrors>({});
 	let serverError = $state('');
@@ -132,16 +132,12 @@
 				<h2 id={`${id}-heading`}>{heading}</h2>
 				<p class="contact-section__lead">{subheading}</p>
 
-				<dl class="contact-section__notes">
+				<!-- <dl class="contact-section__notes">
 					<div class="contact-section__note-row">
 						<dt>Бренды в поставке</dt>
 						<dd>Официальный партнер Haier. Также поставляем радиаторы КЗТО, Zehnder, Arbonia, Rifar.</dd>
 					</div>
-					<div class="contact-section__note-row">
-						<dt>Формат работы</dt>
-						<dd>Подбор и продажа оборудования без монтажа. Доставка транспортным партнером по Санкт-Петербургу и РФ.</dd>
-					</div>
-				</dl>
+				</dl> -->
 			</div>
 
 			<div class="contact-card" use:reveal={{ delay: 90 }}>
@@ -189,16 +185,22 @@
 
 						<div class="form-field">
 							<label class="form-field__label" for={`${id}-request`}>Ваш запрос</label>
-							<textarea
-								id={`${id}-request`}
-								name="request"
-								rows="5"
-								placeholder={requestPlaceholder}
-								class="form-field__textarea"
-								class:has-error={Boolean(errors.request)}
-								aria-invalid={Boolean(errors.request)}
-								bind:value={requestText}
-							></textarea>
+							<div
+								class="form-field__autogrow"
+								data-placeholder-value={requestPlaceholder}
+								data-replicated-value={requestText}
+							>
+								<textarea
+									id={`${id}-request`}
+									name="request"
+									rows="1"
+									placeholder={requestPlaceholder}
+									class="form-field__textarea"
+									class:has-error={Boolean(errors.request)}
+									aria-invalid={Boolean(errors.request)}
+									bind:value={requestText}
+								></textarea>
+							</div>
 							{#if errors.request}
 								<p class="form-field__error" role="alert">{errors.request}</p>
 							{/if}
@@ -216,7 +218,9 @@
 											checked={channel === item.id}
 											onchange={() => selectChannel(item.id)}
 										/>
-										<span class="channel-option__title">{item.label}</span>
+										<SocialIcon name={item.id} size={24} class="channel-option__icon" />
+										<span class="sr-only">{item.label}</span>
+										<span class="channel-option__tooltip" aria-hidden="true">{item.label}</span>
 									</label>
 								{/each}
 							</div>
@@ -247,22 +251,13 @@
 							<label class="consent-check">
 								<input type="checkbox" name="consent" bind:checked={consent} />
 								<span class="consent-check__text">
-									Согласен на обработку персональных данных
+									Согласен на обработку <a
+										class="consent-check__link"
+										href="/personal-data"
+										onclick={(e) => e.stopPropagation()}>персональных данных</a
+									>
 								</span>
 							</label>
-							<button
-								type="button"
-								class="consent-policy-toggle"
-								aria-expanded={showPolicyDetails}
-								onclick={() => (showPolicyDetails = !showPolicyDetails)}
-							>
-								{showPolicyDetails ? 'Скрыть условия' : 'Подробнее об обработке данных'}
-							</button>
-							{#if showPolicyDetails}
-								<p class="consent-policy-text">
-									Контактные данные используются только для ответа на ваш запрос, расчета стоимости оборудования и согласования условий доставки по Санкт-Петербургу и России.
-								</p>
-							{/if}
 							{#if errors.consent}
 								<p class="form-field__error" role="alert">{errors.consent}</p>
 							{/if}
@@ -340,7 +335,7 @@
 	}
 
 	.contact-card {
-		background-color: $bg-monolith;
+		background-color: $bg-surface;
 		border: 1px solid $border-subtle;
 		border-radius: $radius-lg;
 		padding: clamp(1.5rem, 3.5vw, 2.75rem);
@@ -369,6 +364,37 @@
 			color: $text-primary;
 		}
 
+		&__autogrow {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			width: 100%;
+			min-width: 0;
+
+			&::before,
+			&::after {
+				grid-area: 1 / 1 / 2 / 2;
+				width: 100%;
+				min-width: 0;
+				visibility: hidden;
+				pointer-events: none;
+				white-space: pre-wrap;
+				overflow-wrap: anywhere;
+				padding: 0.875rem 1rem;
+				border: 1px solid transparent;
+				font-family: inherit;
+				font-size: $text-body;
+				line-height: 1.5;
+			}
+
+			&::before {
+				content: attr(data-placeholder-value) ' ';
+			}
+
+			&::after {
+				content: attr(data-replicated-value) ' ';
+			}
+		}
+
 		&__input,
 		&__textarea {
 			width: 100%;
@@ -378,6 +404,7 @@
 			border-radius: $radius-md;
 			color: $text-primary;
 			font-size: $text-body;
+			line-height: 1.5;
 			transition:
 				border-color $duration-fast $ease-out,
 				background-color $duration-fast $ease-out;
@@ -402,8 +429,13 @@
 		}
 
 		&__textarea {
-			resize: vertical;
-			min-height: 128px;
+			grid-area: 1 / 1 / 2 / 2;
+			width: 100%;
+			min-width: 0;
+			height: 100%;
+			resize: none;
+			overflow: hidden;
+			overflow-wrap: anywhere;
 		}
 
 		&__hint {
@@ -421,10 +453,6 @@
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: 0.5rem;
-
-		@include mobile {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
 	}
 
 	.channel-option {
@@ -432,7 +460,8 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		padding: 0.8125rem 0.75rem;
+		min-height: 3.375rem;
+		padding: 0.75rem;
 		background-color: $bg-control;
 		border: 1px solid $border-subtle;
 		border-radius: $radius-md;
@@ -450,17 +479,77 @@
 			cursor: pointer;
 		}
 
+		:global(.channel-option__icon) {
+			color: $text-secondary;
+			flex-shrink: 0;
+			transition:
+				color $duration-fast $ease-out,
+				transform $duration-fast $ease-out;
+		}
+
+		&__tooltip {
+			position: absolute;
+			bottom: calc(100% + 0.5rem);
+			left: 50%;
+			transform: translate(-50%, 4px);
+			padding: 0.375rem 0.625rem;
+			background-color: $tooltip-bg;
+			color: $tooltip-text;
+			border: 1px solid $tooltip-border;
+			border-radius: $radius-sm;
+			box-shadow: $tooltip-shadow;
+			font-family: $font-display;
+			font-size: 0.75rem;
+			font-weight: 600;
+			line-height: 1.2;
+			white-space: nowrap;
+			pointer-events: none;
+			opacity: 0;
+			z-index: 15;
+			transition:
+				opacity $duration-fast $ease-out,
+				transform $duration-fast $ease-out;
+
+			&::after {
+				content: '';
+				position: absolute;
+				top: 100%;
+				left: 50%;
+				transform: translateX(-50%);
+				border: 5px solid transparent;
+				border-top-color: $tooltip-bg;
+			}
+
+			@include reduced-motion {
+				transition: opacity $duration-fast $ease-out;
+				transform: translate(-50%, 0);
+			}
+		}
+
+		&:hover,
+		&:has(input:focus-visible) {
+			.channel-option__tooltip {
+				opacity: 1;
+				transform: translate(-50%, 0);
+			}
+		}
+
 		&:hover:not(.is-selected) {
 			background-color: $bg-hover;
 			border-color: $border-strong;
+
+			:global(.channel-option__icon) {
+				color: $text-primary;
+				transform: scale(1.06);
+			}
 		}
 
 		&.is-selected {
 			background-color: $accent-ember-tint;
 			border-color: $accent-ember-border;
 
-			.channel-option__title {
-				color: $text-primary;
+			:global(.channel-option__icon) {
+				color: $accent-ember-text;
 			}
 		}
 
@@ -468,12 +557,10 @@
 			@include focus-ring;
 		}
 
-		&__title {
-			font-family: $font-display;
-			font-size: $text-sm;
-			font-weight: 600;
-			color: $text-secondary;
-			transition: color $duration-fast $ease-out;
+		@include reduced-motion {
+			&:hover:not(.is-selected) :global(.channel-option__icon) {
+				transform: none;
+			}
 		}
 	}
 
@@ -515,7 +602,7 @@
 					top: 2px;
 					width: 5px;
 					height: 9px;
-					border: solid #ffffff;
+					border: solid $text-on-accent;
 					border-width: 0 2px 2px 0;
 					transform: rotate(45deg);
 				}
@@ -527,36 +614,23 @@
 			color: $text-secondary;
 			line-height: 1.45;
 		}
-	}
 
-	.consent-policy-toggle {
-		align-self: flex-start;
-		margin-left: 0;
-		background: none;
-		border: none;
-		padding: 0;
-		font-size: $text-sm;
-		color: $text-muted;
-		text-decoration: underline;
-		text-underline-offset: 3px;
-		cursor: pointer;
-		transition: color $duration-fast $ease-out;
+		&__link {
+			color: $text-primary;
+			text-decoration: underline;
+			text-underline-offset: 3px;
+			transition: color $duration-fast $ease-out;
 
-		&:hover {
-			color: $text-secondary;
+			&:hover {
+				color: $link-hover;
+			}
 		}
-	}
-
-	.consent-policy-text {
-		margin-left: 0;
-		font-size: $text-sm;
-		color: $text-muted;
 	}
 
 	.form-server-error {
 		padding: 0.875rem 1rem;
 		background-color: $status-error-tint;
-		border: 1px solid rgba(248, 113, 113, 0.35);
+		border: 1px solid $status-error-border;
 		border-radius: $radius-md;
 		font-size: $text-sm;
 		color: $status-error;

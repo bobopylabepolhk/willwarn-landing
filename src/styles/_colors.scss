@@ -1,0 +1,217 @@
+// Single source of truth for all colors across dark (obsidian) and light (gallery white) themes.
+
+// --- Raw palette constants ---
+$palette-obsidian: #0a0a0a;
+$palette-monolith: #121212;
+$palette-control-dark: #171717;
+$palette-hover-dark: #1e1e1e;
+$palette-media-frame: #141417;
+
+$palette-header-dark: rgba(10, 10, 10, 0.9);
+$palette-drawer-dark: rgba(10, 10, 10, 0.98);
+
+$palette-border-subtle-dark: rgba(255, 255, 255, 0.09);
+$palette-border-strong-dark: rgba(255, 255, 255, 0.16);
+
+$palette-text-primary-dark: #f5f5f5;
+$palette-text-secondary-dark: #a3a3a3;
+$palette-text-muted-dark: #858585;
+
+$palette-white: #ffffff;
+$palette-gallery: #f2f3f5;
+$palette-hover-light: #ebedf0;
+
+$palette-header-light: rgba(255, 255, 255, 0.92);
+$palette-drawer-light: rgba(255, 255, 255, 0.98);
+
+$palette-border-subtle-light: rgba(17, 17, 19, 0.18);
+$palette-border-strong-light: rgba(17, 17, 19, 0.34);
+
+$palette-text-primary-light: #111113;
+$palette-text-secondary-light: #4a4a52;
+$palette-text-muted-light: #666670;
+
+// Brand ember accents
+$palette-ember-600: #ea580c;
+$palette-ember-500: #f97316;
+$palette-ember-700: #c2410c;
+$palette-ember-tint-dark: rgba(234, 88, 12, 0.14);
+$palette-ember-border-dark: rgba(234, 88, 12, 0.55);
+$palette-ember-tint-light: rgba(234, 88, 12, 0.1);
+$palette-ember-border-light: rgba(217, 76, 7, 0.45);
+$palette-theme-ring: rgba(234, 88, 12, 0.55);
+
+// Semantic statuses
+$palette-error-dark: #f87171;
+$palette-error-tint-dark: rgba(248, 113, 113, 0.12);
+$palette-error-border-dark: rgba(248, 113, 113, 0.35);
+$palette-success-dark: #4ade80;
+$palette-success-tint-dark: rgba(74, 222, 128, 0.12);
+
+$palette-error-light: #dc2626;
+$palette-error-tint-light: rgba(220, 38, 38, 0.08);
+$palette-error-border-light: rgba(220, 38, 38, 0.35);
+$palette-success-light: #15803d;
+$palette-success-tint-light: rgba(21, 128, 61, 0.1);
+
+// Scrims & elevation shadows
+$palette-hero-scrim-desktop-dark: (
+	linear-gradient(90deg, rgba(10, 10, 10, 0.96) 0%, rgba(10, 10, 10, 0.8) 52%, rgba(10, 10, 10, 0.44) 100%),
+	linear-gradient(180deg, rgba(10, 10, 10, 0.7) 0%, rgba(10, 10, 10, 0.34) 44%, rgba(10, 10, 10, 0.95) 100%)
+);
+$palette-hero-scrim-mobile-dark: (
+	linear-gradient(90deg, rgba(10, 10, 10, 0.92) 0%, rgba(10, 10, 10, 0.72) 100%),
+	linear-gradient(180deg, rgba(10, 10, 10, 0.72) 0%, rgba(10, 10, 10, 0.56) 44%, rgba(10, 10, 10, 0.96) 100%)
+);
+$palette-portal-scrim-dark: linear-gradient(180deg, rgba(10, 10, 10, 0) 64%, rgba(18, 18, 18, 0.85) 100%);
+$palette-fab-shadow-dark: (0 12px 28px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(234, 88, 12, 0.35));
+$palette-tooltip-shadow-dark: 0 6px 18px rgba(0, 0, 0, 0.45);
+
+$palette-hero-scrim-desktop-light: (
+	linear-gradient(90deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.42) 38%, rgba(255, 255, 255, 0) 66%),
+	linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 24%, rgba(255, 255, 255, 0.6) 100%)
+);
+$palette-hero-scrim-mobile-light: (
+	linear-gradient(90deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.4) 100%),
+	linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.2) 38%, rgba(255, 255, 255, 0.78) 100%)
+);
+$palette-page-hero-scrim-desktop-light: (
+	linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.72) 44%, rgba(255, 255, 255, 0.06) 82%),
+	linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.04) 28%, rgba(255, 255, 255, 0.84) 100%)
+);
+$palette-page-hero-scrim-mobile-light: (
+	linear-gradient(90deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.62) 100%),
+	linear-gradient(180deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.32) 38%, rgba(255, 255, 255, 0.9) 100%)
+);
+$palette-portal-scrim-light: none;
+$palette-fab-border-light: rgba(17, 17, 19, 0.14);
+$palette-fab-shadow-light: (0 6px 16px rgba(17, 17, 19, 0.14), 0 0 0 1px rgba(234, 88, 12, 0.2));
+$palette-tooltip-shadow-light: 0 6px 16px rgba(17, 17, 19, 0.18);
+
+// --- Theme maps ---
+$theme-dark: (
+	'bg-canvas': $palette-obsidian,
+	'bg-surface': $palette-monolith,
+	'bg-control': $palette-control-dark,
+	'bg-hover': $palette-hover-dark,
+	'bg-media-frame': $palette-media-frame,
+	'bg-header-scrolled': $palette-header-dark,
+	'bg-drawer': $palette-drawer-dark,
+	'border-subtle': $palette-border-subtle-dark,
+	'border-strong': $palette-border-strong-dark,
+	'text-primary': $palette-text-primary-dark,
+	'text-secondary': $palette-text-secondary-dark,
+	'text-muted': $palette-text-muted-dark,
+	'text-on-accent': $palette-white,
+	'accent-ember': $palette-ember-600,
+	'accent-ember-hover': $palette-ember-500,
+	'accent-ember-text': $palette-ember-500,
+	'accent-ember-tint': $palette-ember-tint-dark,
+	'accent-ember-border': $palette-ember-border-dark,
+	'link-hover': $palette-ember-500,
+	'tooltip-bg': $palette-hover-dark,
+	'tooltip-text': $palette-text-primary-dark,
+	'tooltip-border': $palette-border-strong-dark,
+	'tooltip-shadow': $palette-tooltip-shadow-dark,
+	'status-error': $palette-error-dark,
+	'status-error-tint': $palette-error-tint-dark,
+	'status-error-border': $palette-error-border-dark,
+	'status-success': $palette-success-dark,
+	'status-success-tint': $palette-success-tint-dark,
+	'hero-scrim-desktop': $palette-hero-scrim-desktop-dark,
+	'hero-scrim-mobile': $palette-hero-scrim-mobile-dark,
+	'page-hero-scrim-desktop': $palette-hero-scrim-desktop-dark,
+	'page-hero-scrim-mobile': $palette-hero-scrim-mobile-dark,
+	'portal-scrim': $palette-portal-scrim-dark,
+	'fab-border': $palette-border-strong-dark,
+	'fab-shadow': $palette-fab-shadow-dark,
+	'theme-ring': $palette-theme-ring
+);
+
+$theme-light: (
+	'bg-canvas': $palette-white,
+	'bg-surface': $palette-gallery,
+	'bg-control': $palette-white,
+	'bg-hover': $palette-hover-light,
+	'bg-media-frame': $palette-media-frame,
+	'bg-header-scrolled': $palette-header-light,
+	'bg-drawer': $palette-drawer-light,
+	'border-subtle': $palette-border-subtle-light,
+	'border-strong': $palette-border-strong-light,
+	'text-primary': $palette-text-primary-light,
+	'text-secondary': $palette-text-secondary-light,
+	'text-muted': $palette-text-muted-light,
+	'text-on-accent': $palette-white,
+	'accent-ember': $palette-ember-600,
+	'accent-ember-hover': $palette-ember-700,
+	'accent-ember-text': $palette-ember-700,
+	'accent-ember-tint': $palette-ember-tint-light,
+	'accent-ember-border': $palette-ember-border-light,
+	'link-hover': $palette-ember-600,
+	'tooltip-bg': $palette-text-primary-light,
+	'tooltip-text': $palette-white,
+	'tooltip-border': $palette-text-primary-light,
+	'tooltip-shadow': $palette-tooltip-shadow-light,
+	'status-error': $palette-error-light,
+	'status-error-tint': $palette-error-tint-light,
+	'status-error-border': $palette-error-border-light,
+	'status-success': $palette-success-light,
+	'status-success-tint': $palette-success-tint-light,
+	'hero-scrim-desktop': $palette-hero-scrim-desktop-light,
+	'hero-scrim-mobile': $palette-hero-scrim-mobile-light,
+	'page-hero-scrim-desktop': $palette-page-hero-scrim-desktop-light,
+	'page-hero-scrim-mobile': $palette-page-hero-scrim-mobile-light,
+	'portal-scrim': $palette-portal-scrim-light,
+	'fab-border': $palette-fab-border-light,
+	'fab-shadow': $palette-fab-shadow-light,
+	'theme-ring': $palette-theme-ring
+);
+
+@mixin emit-theme-vars($theme-map) {
+	@each $name, $value in $theme-map {
+		--color-#{$name}: #{$value};
+	}
+}
+
+// --- Semantic SCSS variables consumed across components and pages ---
+$bg-canvas: var(--color-bg-canvas);
+$bg-surface: var(--color-bg-surface);
+$bg-control: var(--color-bg-control);
+$bg-hover: var(--color-bg-hover);
+$bg-media-frame: var(--color-bg-media-frame);
+$bg-header-scrolled: var(--color-bg-header-scrolled);
+$bg-drawer: var(--color-bg-drawer);
+
+$border-subtle: var(--color-border-subtle);
+$border-strong: var(--color-border-strong);
+
+$text-primary: var(--color-text-primary);
+$text-secondary: var(--color-text-secondary);
+$text-muted: var(--color-text-muted);
+$text-on-accent: var(--color-text-on-accent);
+
+$accent-ember: var(--color-accent-ember);
+$accent-ember-hover: var(--color-accent-ember-hover);
+$accent-ember-text: var(--color-accent-ember-text);
+$accent-ember-tint: var(--color-accent-ember-tint);
+$accent-ember-border: var(--color-accent-ember-border);
+$link-hover: var(--color-link-hover);
+
+$status-error: var(--color-status-error);
+$status-error-tint: var(--color-status-error-tint);
+$status-error-border: var(--color-status-error-border);
+$status-success: var(--color-status-success);
+$status-success-tint: var(--color-status-success-tint);
+
+$hero-scrim-desktop: var(--color-hero-scrim-desktop);
+$hero-scrim-mobile: var(--color-hero-scrim-mobile);
+$page-hero-scrim-desktop: var(--color-page-hero-scrim-desktop);
+$page-hero-scrim-mobile: var(--color-page-hero-scrim-mobile);
+$portal-scrim: var(--color-portal-scrim);
+$fab-border: var(--color-fab-border);
+$fab-shadow: var(--color-fab-shadow);
+$theme-ring-color: var(--color-theme-ring);
+$tooltip-bg: var(--color-tooltip-bg);
+$tooltip-text: var(--color-tooltip-text);
+$tooltip-border: var(--color-tooltip-border);
+$tooltip-shadow: var(--color-tooltip-shadow);

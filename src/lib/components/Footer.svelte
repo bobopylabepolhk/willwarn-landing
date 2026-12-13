@@ -3,7 +3,7 @@
 	import SocialIcon from '$lib/components/SocialIcon.svelte';
 	import { SITE_CONFIG } from '$lib/config/site';
 
-	let showPrivacy = $state(false);
+	const currentYear = new Date().getFullYear();
 </script>
 
 <footer class="site-footer">
@@ -29,7 +29,7 @@
 			</div>
 
 			<div class="site-footer__col">
-				<h3 class="site-footer__title">Связь</h3>
+				<h3 class="site-footer__title">Контакты</h3>
 				<ul class="site-footer__list site-footer__list--contacts">
 					<li>
 						<a class="site-footer__contact-link" href={SITE_CONFIG.phoneHref}>
@@ -69,31 +69,17 @@
 			</div>
 
 			<div class="site-footer__col">
-				<h3 class="site-footer__title">График и отгрузка</h3>
-				<p class="site-footer__meta">{SITE_CONFIG.hours}</p>
-				<p class="site-footer__meta">{SITE_CONFIG.address}</p>
+				<p class="site-footer__meta">Пн–Пт 09:00–19:00<br/>Сб 10:00–17:00</p>
+				<p class="site-footer__meta">г. Санкт-Петербург, ТЦ "Василеостровский",  ул. Уральская 10 к.2 лит. А, секция 87Б</p>
 			</div>
 		</div>
 
 		<div class="site-footer__bottom">
-			<p class="site-footer__legal">{SITE_CONFIG.legalNote}</p>
-			<button
-				type="button"
-				class="site-footer__policy-btn"
-				aria-expanded={showPrivacy}
-				onclick={() => (showPrivacy = !showPrivacy)}
-			>
-				{showPrivacy ? 'Скрыть политику по 152-ФЗ' : 'Обработка данных (152-ФЗ)'}
-			</button>
+			<p class="site-footer__legal">ИП Савченко Анатолий Андреевич, Санкт-Петербург. <br/> WILLWARM© {currentYear} </p>
+			<a class="site-footer__policy-link" href="/personal-data">
+				Обработка персональных данных
+			</a>
 		</div>
-
-		{#if showPrivacy}
-			<div class="site-footer__policy-box">
-				<p>
-					Отправляя заявку на сайте Willwarm, вы даете согласие на обработку указанных контактных данных исключительно для консультации, подбора оборудования и подготовки коммерческого предложения в соответствии с Федеральным законом № 152-ФЗ «О персональных данных». Данные не передаются третьим лицам, за исключением транспортного партнера при оформлении адресной доставки по вашему поручению.
-				</p>
-			</div>
-		{/if}
 	</div>
 </footer>
 
@@ -102,7 +88,7 @@
 	@use 'mixins' as *;
 
 	.site-footer {
-		background-color: $bg-obsidian;
+		background-color: $bg-canvas;
 		border-top: 1px solid $border-subtle;
 		padding-block: clamp(3.5rem, 6vw, 5rem) 2.5rem;
 
@@ -160,7 +146,7 @@
 				transition: color $duration-fast $ease-out;
 
 				&:hover {
-					color: $text-primary;
+					color: $link-hover;
 				}
 			}
 
@@ -182,10 +168,10 @@
 			}
 
 			&:hover {
-				color: $text-primary;
+				color: $link-hover;
 
 				:global(svg) {
-					color: $accent-ember-hover;
+					color: $accent-ember-text;
 				}
 			}
 		}
@@ -210,33 +196,15 @@
 			color: $text-muted;
 		}
 
-		&__policy-btn {
-			background: none;
-			border: none;
-			padding: 0;
+		&__policy-link {
 			font-size: $text-sm;
 			color: $text-secondary;
 			text-decoration: underline;
 			text-underline-offset: 4px;
-			cursor: pointer;
 			transition: color $duration-fast $ease-out;
 
 			&:hover {
-				color: $text-primary;
-			}
-		}
-
-		&__policy-box {
-			margin-top: 1.25rem;
-			padding: 1.25rem;
-			background-color: $bg-monolith;
-			border: 1px solid $border-subtle;
-			border-radius: $radius-md;
-
-			p {
-				font-size: $text-sm;
-				color: $text-secondary;
-				max-width: 85ch;
+				color: $link-hover;
 			}
 		}
 	}
