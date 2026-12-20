@@ -53,14 +53,46 @@
 				'Доставляем укомплектованный заказ в согласованное окно разгрузки без задержек на стройке.'
 		}
 	];
+	const siteOrigin = 'https://willwarm.ru';
+	const pageTitle = 'Willwarm B2B — радиаторы и кондиционеры для проектов в СПб';
+	const pageDescription =
+		'B2B-поставки дизайнерских радиаторов Zehnder, Arbonia, КЗТО, Rifar и систем Haier в СПб для архитекторов и дизайнеров: расчет по чертежам, НДС, ЭДО.';
+	const breadcrumbJsonLd =
+		'<script type="application/ld+json">' +
+		JSON.stringify({
+			'@context': 'https://schema.org',
+			'@type': 'BreadcrumbList',
+			itemListElement: [
+				{ '@type': 'ListItem', position: 1, name: 'Главная', item: `${siteOrigin}/` },
+				{ '@type': 'ListItem', position: 2, name: 'Для бизнеса и дизайнеров', item: `${siteOrigin}/b2b` }
+			]
+		}).replace(/</g, '\\u003c') +
+		'<' +
+		'/script>';
 </script>
 
 <svelte:head>
-	<title>Willwarm | Комплектация объектов для дизайнеров и подрядчиков</title>
+	<title>{pageTitle}</title>
+	<meta name="description" content={pageDescription} />
+	<link rel="canonical" href={`${siteOrigin}/b2b`} />
+	<meta property="og:type" content="website" />
+	<meta property="og:locale" content="ru_RU" />
+	<meta property="og:site_name" content="Willwarm" />
+	<meta property="og:title" content={pageTitle} />
+	<meta property="og:description" content={pageDescription} />
+	<meta property="og:url" content={`${siteOrigin}/b2b`} />
+	<meta property="og:image" content={`${siteOrigin}/images/hero-climate-stage.jpg`} />
+	<meta property="og:image:width" content="1344" />
+	<meta property="og:image:height" content="756" />
 	<meta
-		name="description"
-		content="B2B-поставки кондиционеров Haier и дизайнерских радиаторов КЗТО, Zehnder, Arbonia, Rifar в Санкт-Петербурге. Спецификации, НДС, доставка партнером."
+		property="og:image:alt"
+		content="Willwarm B2B — комплектация объектов радиаторами и климатом в Санкт-Петербурге"
 	/>
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content={pageTitle} />
+	<meta name="twitter:description" content={pageDescription} />
+	<meta name="twitter:image" content={`${siteOrigin}/images/hero-climate-stage.jpg`} />
+	{@html breadcrumbJsonLd}
 </svelte:head>
 
 <section class="page-hero" aria-labelledby="b2b-hero-title" use:heroEntrance>

@@ -12,14 +12,29 @@
 		{ id: 'consent-text', title: '8. Согласие на обработку ПДн' },
 		{ id: 'operator', title: '9. Реквизиты оператора' }
 	];
+	const siteOrigin = 'https://willwarm.ru';
+	const pageTitle = 'Willwarm — Политика обработки персональных данных';
+	const pageDescription =
+		'Политика обработки персональных данных и согласие по 152-ФЗ для сайта willwarm.ru (ИП Савченко Анатолий Андреевич).';
 </script>
 
 <svelte:head>
-	<title>Willwarm | Политика обработки персональных данных</title>
-	<meta
-		name="description"
-		content="Политика обработки персональных данных и текст согласия в соответствии с Федеральным законом № 152-ФЗ для сайта willwarm.ru (ИП Савченко Анатолий Андреевич)."
-	/>
+	<title>{pageTitle}</title>
+	<meta name="description" content={pageDescription} />
+	<link rel="canonical" href={`${siteOrigin}/personal-data`} />
+	<meta property="og:type" content="website" />
+	<meta property="og:locale" content="ru_RU" />
+	<meta property="og:site_name" content="Willwarm" />
+	<meta property="og:title" content={pageTitle} />
+	<meta property="og:description" content={pageDescription} />
+	<meta property="og:url" content={`${siteOrigin}/personal-data`} />
+	<meta property="og:image" content={`${siteOrigin}/images/hero-climate-stage.jpg`} />
+	<meta property="og:image:width" content="1344" />
+	<meta property="og:image:height" content="756" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content={pageTitle} />
+	<meta name="twitter:description" content={pageDescription} />
+	<meta name="twitter:image" content={`${siteOrigin}/images/hero-climate-stage.jpg`} />
 </svelte:head>
 
 <article class="legal-page">

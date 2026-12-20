@@ -5,14 +5,95 @@
 	import PartnerBrands from '$lib/components/PartnerBrands.svelte';
 	import ProductReelStage from '$lib/components/ProductReelStage.svelte';
 	import { SITE_CONFIG } from '$lib/config/site';
+
+	const siteOrigin = 'https://willwarm.ru';
+	const pageTitle = 'Willwarm — дизайнерские радиаторы и кондиционеры в СПб';
+	const pageDescription =
+		'Поставка дизайнерских радиаторов Zehnder, Arbonia, КЗТО, Rifar и кондиционеров Haier (официальный партнер) в Санкт-Петербурге для проектов и жилья.';
+	const structuredData = {
+		'@context': 'https://schema.org',
+		'@graph': [
+			{
+				'@type': 'WebSite',
+				'@id': `${siteOrigin}/#website`,
+				url: `${siteOrigin}/`,
+				name: 'Willwarm',
+				inLanguage: 'ru-RU',
+				publisher: { '@id': `${siteOrigin}/#organization` }
+			},
+			{
+				'@type': ['Organization', 'HomeAndConstructionBusiness'],
+				'@id': `${siteOrigin}/#organization`,
+				name: 'Willwarm',
+				legalName: 'ИП Савченко Анатолий Андреевич',
+				url: `${siteOrigin}/`,
+				logo: `${siteOrigin}/brand/willwarm-logo-horizontal.svg`,
+				image: `${siteOrigin}/images/hero-climate-stage.jpg`,
+				description:
+					'Поставка дизайнерских радиаторов отопления КЗТО, Zehnder, Arbonia, Rifar и климатических систем Haier в Санкт-Петербурге, Ленинградской области и по всей России.',
+				email: SITE_CONFIG.email,
+				sameAs: [SITE_CONFIG.telegramHref],
+				address: {
+					'@type': 'PostalAddress',
+					addressCountry: 'RU',
+					addressRegion: 'Санкт-Петербург',
+					addressLocality: 'Санкт-Петербург',
+					streetAddress: 'ТЦ «Василеостровский», ул. Уральская, д. 10, к. 2, лит. А, секция 87Б'
+				},
+				areaServed: ['Санкт-Петербург', 'Ленинградская область', 'Россия'],
+				openingHoursSpecification: [
+					{
+						'@type': 'OpeningHoursSpecification',
+						dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+						opens: '09:00',
+						closes: '19:00'
+					},
+					{
+						'@type': 'OpeningHoursSpecification',
+						dayOfWeek: 'Saturday',
+						opens: '10:00',
+						closes: '17:00'
+					}
+				],
+				brand: [
+					{ '@type': 'Brand', name: 'Haier' },
+					{ '@type': 'Brand', name: 'КЗТО' },
+					{ '@type': 'Brand', name: 'Zehnder' },
+					{ '@type': 'Brand', name: 'Arbonia' },
+					{ '@type': 'Brand', name: 'Rifar' }
+				]
+			}
+		]
+	};
+	const jsonLdScript =
+		'<script type="application/ld+json">' +
+		JSON.stringify(structuredData).replace(/</g, '\\u003c') +
+		'<' +
+		'/script>';
 </script>
 
 <svelte:head>
-	<title>Willwarm | Климатическое и отопительное оборудование в Санкт-Петербурге</title>
+	<title>{pageTitle}</title>
+	<meta name="description" content={pageDescription} />
+	<link rel="canonical" href={`${siteOrigin}/`} />
+	<meta property="og:type" content="website" />
+	<meta property="og:locale" content="ru_RU" />
+	<meta property="og:site_name" content="Willwarm" />
+	<meta property="og:title" content={pageTitle} />
+	<meta property="og:description" content={pageDescription} />
+	<meta property="og:url" content={`${siteOrigin}/`} />
+	<meta property="og:image" content={`${siteOrigin}/images/hero-climate-stage.jpg`} />
+	<meta property="og:image:width" content="1344" />
+	<meta property="og:image:height" content="756" />
 	<meta
-		name="description"
-		content="Официальный партнер Haier в Санкт-Петербурге. Поставки кондиционеров и дизайнерских радиаторов КЗТО, Zehnder, Arbonia, Rifar для бизнеса и частных клиентов."
+		property="og:image:alt"
+		content="Willwarm — дизайнерские радиаторы и климатические системы в Санкт-Петербурге"
 	/>
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content={pageTitle} />
+	<meta name="twitter:description" content={pageDescription} />
+	<meta name="twitter:image" content={`${siteOrigin}/images/hero-climate-stage.jpg`} />
+	{@html jsonLdScript}
 </svelte:head>
 
 <section class="hero" aria-labelledby="home-hero-title" use:heroEntrance>
