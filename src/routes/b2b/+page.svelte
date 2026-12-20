@@ -54,9 +54,9 @@
 		}
 	];
 	const siteOrigin = 'https://willwarm.ru';
-	const pageTitle = 'Willwarm B2B — радиаторы и кондиционеры для проектов в СПб';
+	const pageTitle = 'Willwarm B2B — трубчатые радиаторы и Haier для проектов';
 	const pageDescription =
-		'B2B-поставки дизайнерских радиаторов Zehnder, Arbonia, КЗТО, Rifar и систем Haier в СПб для архитекторов и дизайнеров: расчет по чертежам, НДС, ЭДО.';
+		'B2B-поставки в СПб: трубчатые радиаторы Zehnder, Arbonia, КЗТО, Rifar, подбор аналогов, внутрипольные конвекторы и тепловые насосы Haier. НДС.';
 	const breadcrumbJsonLd =
 		'<script type="application/ld+json">' +
 		JSON.stringify({

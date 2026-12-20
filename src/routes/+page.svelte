@@ -7,9 +7,9 @@
 	import { SITE_CONFIG } from '$lib/config/site';
 
 	const siteOrigin = 'https://willwarm.ru';
-	const pageTitle = 'Willwarm — дизайнерские радиаторы и кондиционеры в СПб';
+	const pageTitle = 'Willwarm — трубчатые радиаторы, конвекторы и Haier в СПб';
 	const pageDescription =
-		'Поставка дизайнерских радиаторов Zehnder, Arbonia, КЗТО, Rifar и кондиционеров Haier (официальный партнер) в Санкт-Петербурге для проектов и жилья.';
+		'Трубчатые радиаторы Zehnder, Arbonia, КЗТО, Rifar в цвет RAL, внутрипольные конвекторы и тепловые насосы Haier в СПб. Подбор и аналоги.';
 	const structuredData = {
 		'@context': 'https://schema.org',
 		'@graph': [
@@ -30,7 +30,7 @@
 				logo: `${siteOrigin}/brand/willwarm-logo-horizontal.svg`,
 				image: `${siteOrigin}/images/hero-climate-stage.jpg`,
 				description:
-					'Поставка дизайнерских радиаторов отопления КЗТО, Zehnder, Arbonia, Rifar и климатических систем Haier в Санкт-Петербурге, Ленинградской области и по всей России.',
+					'Поставка стальных трубчатых и дизайнерских радиаторов (Zehnder, Arbonia, КЗТО, Rifar, окраска по RAL и подбор аналогов), внутрипольных конвекторов и климатических систем и тепловых насосов Haier в Санкт-Петербурге и по всей России.',
 				email: SITE_CONFIG.email,
 				sameAs: [SITE_CONFIG.telegramHref],
 				address: {
@@ -61,7 +61,25 @@
 					{ '@type': 'Brand', name: 'Zehnder' },
 					{ '@type': 'Brand', name: 'Arbonia' },
 					{ '@type': 'Brand', name: 'Rifar' }
-				]
+				],
+				hasOfferCatalog: {
+					'@type': 'OfferCatalog',
+					name: 'Отопительное и климатическое оборудование Willwarm',
+					itemListElement: [
+						{
+							'@type': 'OfferCatalog',
+							name: 'Трубчатые и дизайнерские радиаторы (Zehnder, Arbonia, КЗТО, Rifar, окраска по RAL)'
+						},
+						{
+							'@type': 'OfferCatalog',
+							name: 'Внутрипольные и напольные конвекторы под панорамное остекление'
+						},
+						{
+							'@type': 'OfferCatalog',
+							name: 'Сплит-системы, мульти-сплит и тепловые насосы Haier'
+						}
+					]
+				}
 			}
 		]
 	};

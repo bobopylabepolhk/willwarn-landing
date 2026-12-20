@@ -53,9 +53,9 @@
 		}
 	}
 	const siteOrigin = 'https://willwarm.ru';
-	const pageTitle = 'Willwarm — дизайнерские радиаторы и климат для дома в СПб';
+	const pageTitle = 'Willwarm — трубчатые радиаторы в цвет RAL и климат в СПб';
 	const pageDescription =
-		'Подбор дизайнерских радиаторов Zehnder, Arbonia, КЗТО, Rifar в цвете RAL и тихих сплит-систем Haier для квартир и домов в СПб. Гарантия и доставка.';
+		'Трубчатые радиаторы Zehnder, Arbonia, КЗТО, Rifar в цвет RAL, внутрипольные конвекторы под панорамные окна и тихие сплит-системы Haier в СПб.';
 	const breadcrumbJsonLd =
 		'<script type="application/ld+json">' +
 		JSON.stringify({
